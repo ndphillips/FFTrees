@@ -1,9 +1,9 @@
 
-# FFTrees 2.1.9002
+# FFTrees 2.1.9004
 
 This is the current development version of **FFTrees** at <https://github.com/ndphillips/FFTrees>. 
 
-Log of changes: 
+Changes since last release: 
 
 
 ## Major changes
@@ -26,7 +26,7 @@ When `rounding` is still provided, its value is used as `digits` (with a depreca
 
 
 
-<!-- Published versions: --> 
+<!-- Previous versions: --> 
 
 ------ 
 
@@ -44,7 +44,7 @@ From now on, consider using dedicated packages (such as **parsnip** or **tidymod
 
 ## Major changes
 
-- Added support for handling NA values. 
+- Added support for handling `NA` values. 
 
 
 ## Minor changes
@@ -74,7 +74,7 @@ Decision costs:
 The current development version of **FFTrees** is available at <https://github.com/ndphillips/FFTrees>. 
 
 
-<!-- Older versions: --> 
+<!-- Previous versions: --> 
 
 ------ 
 
@@ -141,9 +141,12 @@ Changes since last release:
 - Revised documentation, vignettes, and tests. 
 
 
+<!-- Previous versions: --> 
+
 ------ 
 
 # FFTrees 1.9
+
 
 ## 1.9.0
 
@@ -190,11 +193,12 @@ Changes since last release:
 - Fixed bugs and revised vignettes. 
 
 
-<!-- Older versions: --> 
+<!-- Previous versions: --> 
 
 ------ 
 
 # FFTrees 1.8  
+
 
 ## 1.8.0
 
@@ -240,7 +244,7 @@ Changes since last release:
 - Fixed bugs and revised code to increase robustness. 
 
 
-<!-- Released versions: --> 
+<!-- Previous versions: --> 
 
 ------ 
 
@@ -285,8 +289,8 @@ Changes since last release:
 - Revised documentation and vignettes.
 - Renamed internal functions and variables.
 
+<!-- Previous: --> 
 
-<!-- Previous versions: --> 
 
 ## 1.7.0 
 
@@ -296,6 +300,7 @@ This version contains numerous bug fixes and improves or revises existing functi
 <!-- Log of changes: --> 
 
 Changes since last release: 
+
 
 ### Major changes
 
@@ -337,14 +342,15 @@ Changes since last release:
 
 - Fixed a bug that forced reversals of final exits in the final node when manually creating FFTs with `my.tree` or `fftrees_wordstofftrees()`.
 
-<!-- Minor: --> 
 
+<!-- Minor: --> 
 
 ### Minor changes 
 
 - Changed tree statistics for test data from data frames to tibbles.
 - Improved feedback on missing decision labels when creating FFTs from descriptions with `my.tree` or `fftrees_wordstofftrees()`. 
 - Deprecated the `store.data` argument of `FFTrees()`. 
+
 
 <!-- Details: --> 
 
@@ -369,25 +375,31 @@ Changes since last release:
 
 Changes since last release: 
 
+
 ## 1.6.6
 
 - Fixed bug causing `plot.FFTrees()` to not display plots properly.
+
 
 ## 1.6.5
 
 - Cleanup to get package back on CRAN after failed submission on July 17, 2022. 
 
+
 ## 1.6.4
 
 - Cleanup to get package back on CRAN after failed submission on July 16, 2022. 
+
 
 ## 1.6.3
 
 - Additional cleanup to get package back on CRAN after failed submission on July 12, 2022. 
 
+
 ## 1.6.2
 
 - Internal cleanup to get package back on CRAN.
+
 
 ## 1.6.1
 
@@ -400,10 +412,12 @@ Changes since last release:
 
 # FFTrees 1.5
 
+
 ## 1.5.7
 
 - Officially deprecated the `"max"` and `"zigzag"` algorithms. 
 - Minor cleanup throughout. 
+
 
 ## 1.5.0
 
@@ -413,9 +427,11 @@ Changes since last release:
 - Extensive code cleanup, which should speed things up.
 - New print method includes an ASCII confusion matrix. 
 
+
 ------ 
 
 # FFTrees 1.4
+
 
 ## 1.4.0
 
@@ -424,23 +440,28 @@ Changes since last release:
 - New cost outputs separate costs from cues, outcomes, and total costs.
 - Changes to input defaults for `goal` and `goal.chase`.
 
+
 ------ 
 
 # FFTrees 1.3
+
 
 ## 1.3.6
 
 - Bug fixes.
 
+
 ## 1.3.5
 
 - Bug fixes.
+
 
 ## 1.3.4
 
 - Added class probability predictions with `predict.FFTrees(type = "prob")`. 
 
 - Updated `print.FFTrees()` to display FFT #1 'in words' (from the `inwords(x)` function). 
+
 
 ## 1.3.3
 
@@ -473,11 +494,13 @@ The algorithms are contained in the file `heuristic_algorithm.R` and can be impl
 
 # FFTrees 1.2
 
+
 ## 1.2.3
 
 - Added `sens.w` argument to allow differential weighting of sensitivities and specificities when selecting and applying trees.
 
 - Fixed bug in calculating importance weightings from `FFForest()` outputs.
+
 
 ## 1.2.0
 
@@ -506,9 +529,11 @@ You can also control whether the results from competing algorithms are displayed
 - Bug-fixes: 
     - Fixed a bug where levels with no classifications are not plotted correctly.
 
+
 ------ 
 
 # FFTrees 1.1
+
 
 ## 1.1.7
 
@@ -517,6 +542,7 @@ You can also control whether the results from competing algorithms are displayed
 - Bug-fixes: 
    - You can (and should!) now have a column of NAs for the criterion in test datasets to represent data where the criterion is unknown.
    - `FFTrees()` now supports a single predictor (e.g.; `formula = diagnosis ~ age`) which previously did not work.
+
 
 ## 1.1.6
 
@@ -527,10 +553,12 @@ You can also control whether the results from competing algorithms are displayed
 - Bug-fixes:  
     - `predict.FFTrees()` now works much better by passing a new dataset (`data.test`) as a test dataset for an existing `FFTrees` object.
 
+
 ## 1.1.5
 
 - Bug-fixes:  
     - Plotting parameters `mar` and `layout` are now reset after running `plot.FFTrees()`
+
 
 ## 1.1.4
 
@@ -542,10 +570,11 @@ You can also control whether the results from competing algorithms are displayed
 - Changed the `fft` label to `FFTrees` throughout the package to avoid confusion with fast fourier transform. 
 Thus, the main tree building function is now `FFTrees()` and the new tree object class is `FFTrees`. 
 
+
 <!-- footer: --> 
 
 ------ 
 
-[File `NEWS.md` last updated on 2026-11-12.]
+[File `NEWS.md` last updated on 2026-12-01.]
 
 <!-- eof. -->
