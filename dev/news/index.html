@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FFTrees</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.1.0.9003</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.1.0.9004</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,11 +42,11 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.9002" id="fftrees-219002">FFTrees 2.1.9002<a class="anchor" aria-label="anchor" href="#fftrees-219002"></a></h2>
+<h2 class="pkg-version" data-toc-text="2.1.9004" id="fftrees-219004">FFTrees 2.1.9004<a class="anchor" aria-label="anchor" href="#fftrees-219004"></a></h2>
 <p>This is the current development version of <strong>FFTrees</strong> at <a href="https://github.com/ndphillips/FFTrees" class="external-link uri">https://github.com/ndphillips/FFTrees</a>.</p>
-<p>Log of changes:</p>
+<p>Changes since last release:</p>
 <div class="section level3">
-<h3 id="major-changes-2-1-9002">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-1-9002"></a></h3>
+<h3 id="major-changes-2-1-9004">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-1-9004"></a></h3>
 <ul><li>Restored the rounding of numeric cue threshold values (from earlier versions) via a consistent <code>digits</code> parameter:
 <ul><li>
 <code><a href="../reference/FFTrees.html">FFTrees()</a></code> gained a <code>digits</code> argument (Default: <code>digits = 2</code>) whose value is stored as <code>x$params$digits</code> and passed along with the <code>FFTrees</code> object <code>x</code>.</li>
@@ -55,13 +55,13 @@
 </ul></li>
 </ul></div>
 <div class="section level3">
-<h3 id="minor-changes-2-1-9002">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-1-9002"></a></h3>
+<h3 id="minor-changes-2-1-9004">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-1-9004"></a></h3>
 <ul><li>Deprecated the <code>rounding</code> argument (in <code><a href="../reference/FFTrees.html">FFTrees()</a></code> and <code><a href="../reference/fftrees_cuerank.html">fftrees_cuerank()</a></code>) in favor of the consistent <code>digits</code> argument. When <code>rounding</code> is still provided, its value is used as <code>digits</code> (with a deprecation warning).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="details-2-1-9002">Details<a class="anchor" aria-label="anchor" href="#details-2-1-9002"></a></h3>
+<h3 id="details-2-1-9004">Details<a class="anchor" aria-label="anchor" href="#details-2-1-9004"></a></h3>
 <ul><li>Updated documentation.</li>
-</ul><!-- Published versions: --><hr></div>
+</ul><!-- Previous versions: --><hr></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="2.1.0" id="fftrees-210">FFTrees 2.1.0<a class="anchor" aria-label="anchor" href="#fftrees-210"></a></h2><p class="text-muted">CRAN release: 2025-09-02</p>
@@ -72,7 +72,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="major-changes-2-1-0">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-1-0"></a></h3>
-<ul><li>Added support for handling NA values.</li>
+<ul><li>Added support for handling <code>NA</code> values.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="minor-changes-2-1-0">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-1-0"></a></h3>
@@ -92,7 +92,7 @@
 <li>Added <code>@aliases FFTrees-package</code> to documentation of main <code><a href="../reference/FFTrees.html">FFTrees()</a></code> function.</li>
 <li>Removed redundant <code>data_old</code> folder.</li>
 </ul><!-- Development version: --><p>The current development version of <strong>FFTrees</strong> is available at <a href="https://github.com/ndphillips/FFTrees" class="external-link uri">https://github.com/ndphillips/FFTrees</a>.</p>
-<!-- Older versions: -->
+<!-- Previous versions: -->
 <hr></div>
 </div>
     <div class="section level2">
@@ -146,7 +146,7 @@
 <li>Added <code>exit_types</code> as global constant.</li>
 <li>Improved data cleaning (consistent for training and test data).</li>
 <li>Revised documentation, vignettes, and tests.</li>
-</ul><hr></div>
+</ul><!-- Previous versions: --><hr></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.9" id="fftrees-19">FFTrees 1.9<a class="anchor" aria-label="anchor" href="#fftrees-19"></a></h2>
@@ -185,7 +185,7 @@
 <li>Revised status badges in <code>README</code>.</li>
 <li>Tweaked plotting parameters.</li>
 <li>Fixed bugs and revised vignettes.</li>
-</ul><!-- Older versions: --><hr></div>
+</ul><!-- Previous versions: --><hr></div>
 </div>
 </div>
     <div class="section level2">
@@ -218,7 +218,7 @@
 <li>Replaced <strong>crayon</strong> package by <strong>cli</strong> package.</li>
 <li>Revised documentation and vignettes.</li>
 <li>Fixed bugs and revised code to increase robustness.</li>
-</ul><!-- Released versions: --><hr></div>
+</ul><!-- Previous versions: --><hr></div>
 </div>
 </div>
     <div class="section level2">
@@ -254,7 +254,7 @@
 <h4 id="details-1-7">Details<a class="anchor" aria-label="anchor" href="#details-1-7"></a></h4>
 <ul><li>Revised documentation and vignettes.</li>
 <li>Renamed internal functions and variables.</li>
-</ul><!-- Previous versions: --></div>
+</ul><!-- Previous: --></div>
 </div>
 <div class="section level3">
 <h3 id="id_170-1-7">1.7.0<a class="anchor" aria-label="anchor" href="#id_170-1-7"></a></h3>
@@ -467,7 +467,7 @@ E.g., <code>my.tree = 'If age &gt; 30, predict True. If sex = {m}, predict False
 <code><a href="../reference/predict.FFTrees.html">predict.FFTrees()</a></code> now works better with <code>tibble</code> inputs.</li>
 </ul></li>
 <li>Changed the <code>fft</code> label to <code>FFTrees</code> throughout the package to avoid confusion with fast fourier transform. Thus, the main tree building function is now <code><a href="../reference/FFTrees.html">FFTrees()</a></code> and the new tree object class is <code>FFTrees</code>.</li>
-</ul><!-- footer: --><hr><p>[File <code>NEWS.md</code> last updated on 2026-11-12.]</p>
+</ul><!-- footer: --><hr><p>[File <code>NEWS.md</code> last updated on 2026-12-01.]</p>
 <!-- eof. -->
 </div>
 </div>

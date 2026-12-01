@@ -1,11 +1,11 @@
 # Changelog
 
-## FFTrees 2.1.9002
+## FFTrees 2.1.9004
 
 This is the current development version of **FFTrees** at
 <https://github.com/ndphillips/FFTrees>.
 
-Log of changes:
+Changes since last release:
 
 ### Major changes
 
@@ -54,7 +54,7 @@ and fixes some bugs.
 
 ### Major changes
 
-- Added support for handling NA values.
+- Added support for handling `NA` values.
 
 ### Minor changes
 
@@ -660,4 +660,4 @@ Changes since last release:
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` last updated on 2026-11-12.\]
+\[File `NEWS.md` last updated on 2026-12-01.\]
