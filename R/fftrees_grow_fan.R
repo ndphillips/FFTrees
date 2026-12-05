@@ -299,13 +299,27 @@ fftrees_grow_fan <- function(x,
         } # if algorithm == "dfan".
 
 
-        # Get next cue based on maximizing goal (goal.chase):
-        performance_max <- max(cue_best_df_current[[x$params$goal.chase]], na.rm = TRUE)
-        cue_best_i <- which(dplyr::near(cue_best_df_current[[x$params$goal.chase]], performance_max))
+        # Get next cue based on the current goal (goal.chase):
+        # COST SIGN CONVENTION: 'cost' in x$cues$stats is a POSITIVE magnitude (see add_stats()),
+        # so it is MINimized, whereas accuracy-type goals (acc/bacc/wacc/dprime/my.goal) are MAXimized.
+
+        if (x$params$goal.chase == "cost") { # minimize cost:
+
+          performance_best <- min(cue_best_df_current[[x$params$goal.chase]], na.rm = TRUE)
+
+        } else { # maximize accuracy-type goal:
+
+          performance_best <- max(cue_best_df_current[[x$params$goal.chase]], na.rm = TRUE)
+
+        }
+
+        cue_best_i <- which(dplyr::near(cue_best_df_current[[x$params$goal.chase]], performance_best))
 
         # If there is a tie, take the first:
         if (length(cue_best_i) > 1) {
+
           cue_best_i <- cue_best_i[1]
+
         }
 
         cues_name_new <- cue_best_df_current$cue[cue_best_i]
@@ -319,14 +333,14 @@ fftrees_grow_fan <- function(x,
         cuecost_v[is.na(decision_v)] <- cuecost_v[is.na(decision_v)] + cue_cost_new
 
         # ADD CUE INFO TO LEVEL.STATS:
-        level_stats_i$level[level_current]    <- level_current
-        level_stats_i$cue[level_current]      <- cues_name_new
-        level_stats_i$cost_cue[level_current] <- cue_cost_new
+        level_stats_i$level[level_current]        <- level_current
+        level_stats_i$cue[level_current]          <- cues_name_new
+        level_stats_i$cost_cue[level_current]     <- cue_cost_new
         level_stats_i$cost_cue_cum[level_current] <- sum(level_stats_i$cost_cue[1:level_current])
-        level_stats_i$class[level_current]     <- cue_class_new
-        level_stats_i$threshold[level_current] <- cue_threshold_new
-        level_stats_i$direction[level_current] <- cue_direction_new
-        level_stats_i$exit[level_current]      <- exit_current
+        level_stats_i$class[level_current]        <- cue_class_new
+        level_stats_i$threshold[level_current]    <- cue_threshold_new
+        level_stats_i$direction[level_current]    <- cue_direction_new
+        level_stats_i$exit[level_current]         <- exit_current
 
       } # Step 1.
 
@@ -361,6 +375,7 @@ fftrees_grow_fan <- function(x,
 
         # Get results for ASIF classifications:
         asif_results <- classtable(
+          #
           prediction_v = asif_decision_v,
           criterion_v  = criterion_v,
           #
@@ -476,13 +491,17 @@ fftrees_grow_fan <- function(x,
         if (x$params$goal.chase %in% c("acc", "bacc", "wacc")) { # A. chasing an accuracy measure:
 
           if (dplyr::near(asif_goal_chase_value, 1)) { # perfect/ideal acc = 1
+
             grow_tree <- FALSE
+
           }
 
         } else if (x$params$goal.chase == "cost") { # B. chasing "cost" measure:
 
           if (dplyr::near(asif_goal_chase_value, 0)) { # perfect/ideal cost = 0  # ToDo: Or is best cost -1?
+
             grow_tree <- FALSE
+
           }
 
         } else if (x$params$goal.chase == "dprime") { # C. chasing "dprime" measure:
@@ -496,7 +515,9 @@ fftrees_grow_fan <- function(x,
           max_dprime <- 4.65  # effective limit (using .99 and .01)
 
           if (asif_goal_chase_value >= max_dprime){
+
             grow_tree <- FALSE
+
           }
 
         } else if (x$params$goal.chase == my_goal){
@@ -516,9 +537,13 @@ fftrees_grow_fan <- function(x,
 
           # Current set of valid goals (for FFT selection):
           if (!is.null(my_goal)){
+
             valid_goal <- c(goal_options, my_goal)  # add my.goal (name) to default
+
           } else { # default:
+
             valid_goal <- goal_options  # use (global constant)
+
           }
 
           valid_goal_str <- paste(valid_goal, collapse = ", ")
@@ -616,6 +641,7 @@ fftrees_grow_fan <- function(x,
         # Get cumulative stats of exemplars currently classified:
 
         results_cum <- classtable(
+          #
           prediction_v = decision_v[ix_case_remaining  == FALSE],
           criterion_v  = criterion_v[ix_case_remaining == FALSE],
           #
@@ -685,27 +711,39 @@ fftrees_grow_fan <- function(x,
         if ((n_case_remaining > 0) & (level_current != cues_n) & (exit_method == "fixed")) {
 
           if (level_current < level_n) {
+
             grow_tree <- TRUE
+
           } else {
+
             grow_tree <- FALSE
+
             break
           }
 
         }
 
         if ((n_case_remaining == 0) | (level_current == cues_n)) {
+
           grow_tree <- FALSE
+
           break
         }
 
         if ((x$params$stopping.rule == "exemplars") & (n_case_remaining < x$params$stopping.par * nrow(cue_df))) {
+
           grow_tree <- FALSE
+
           break
+
         }
 
         if ((x$params$stopping.rule == "levels") & (level_current == x$params$stopping.par)) {
+
           grow_tree <- FALSE
+
           break
+
         }
 
         if (x$params$stopping.rule == "statdelta") {
@@ -720,6 +758,7 @@ fftrees_grow_fan <- function(x,
               # print("Stop by 'stopping.rule = statdelta' for 'goal.chase = cost': 'goal_change > stopping.par' in asif_stats")  # 4debugging
 
               grow_tree <- FALSE
+
               break
 
             }
@@ -731,6 +770,7 @@ fftrees_grow_fan <- function(x,
               # print("Stop by 'stopping.rule = statdelta' for an ACC measure: 'goal_change < stopping.par' in asif_stats")  # 4debugging
 
               grow_tree <- FALSE
+
               break
 
             }
@@ -744,8 +784,11 @@ fftrees_grow_fan <- function(x,
 
 
         if ((x$params$algorithm == "dfan") & sd(criterion_v[ix_case_remaining]) == 0) {
+
           grow_tree <- FALSE
+
           break
+
         }
 
         # print(paste0("2. grow_tree = ", grow_tree))  # 4debugging
@@ -797,6 +840,7 @@ fftrees_grow_fan <- function(x,
 
         # Update classification results:
         last_classtable <- classtable(
+          #
           prediction_v = as.logical(decision_v),
           criterion_v = as.logical(criterion_v),
           #
@@ -923,7 +967,6 @@ fftrees_grow_fan <- function(x,
     cli::cli_alert_success("Created {n_trees} FFT{?s} with '{cur_algorithm}' algorithm (chasing '{cur_goal.chase}').")
 
   }
-
 
 
   # Output: ----
