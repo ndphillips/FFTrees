@@ -146,5 +146,43 @@ test_that("verify_ffts_df() / verify_fft_as_df() validate tree-definition data f
 })
 
 
+# - Custom goals (my.goal / my.goal.fun) and option feedback: ----------
+
+
+test_that("FFTrees() rejects a my.goal.fun with invalid arguments", {
+
+  testthat::expect_error(
+    FFTrees(diagnosis ~ ., data = heartdisease,
+            my.goal = "my_acc",
+            my.goal.fun = function(hi, fa, mi, cr, zzz){ 1 },  # 'zzz' is invalid
+            quiet = TRUE),
+    "must contain 4 arguments"
+  )
+
+})
+
+
+test_that("FFTrees() accepts a custom goal (my.goal / my.goal.fun)", {
+
+  acc <- function(hi, fa, mi, cr){ (hi + cr) / (hi + fa + mi + cr) }
+
+  x <- FFTrees(diagnosis ~ ., data = heartdisease,
+               my.goal = "my_acc", my.goal.fun = acc,
+               quiet = TRUE)
+
+  testthat::expect_s3_class(x, "FFTrees")
+
+})
+
+
+test_that("FFTrees() runs with user feedback for unusual options (quiet = FALSE)", {
+
+  # sens.w != .50 without a 'wacc' goal triggers a feedback branch (expect NO error):
+  testthat::expect_error(suppressWarnings(suppressMessages(invisible(capture.output(
+    FFTrees(diagnosis ~ ., data = heartdisease, sens.w = 0.7, quiet = FALSE))))), NA)
+
+})
+
+
 # ----------
 # eof.

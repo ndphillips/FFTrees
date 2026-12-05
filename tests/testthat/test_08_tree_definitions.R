@@ -213,5 +213,117 @@ test_that("node-editing functions reject empty results and invalid reorderings",
 })
 
 
+# - Enumerating FFT variants (all_* functions): ----------
+
+
+test_that("all_node_orders() returns all n! node orderings (and handles a single node)", {
+
+  n <- nrow(fft_hd)
+
+  ord <- all_node_orders(fft_hd, quiet = TRUE)
+
+  testthat::expect_true(verify_ffts_df(ord))
+  testthat::expect_equal(nrow(ord), factorial(n))  # n = 3 -> 6 orderings
+
+  # Special case: a single-node FFT yields exactly 1 order:
+  fft_1 <- select_nodes(fft_hd, nodes = 1, quiet = TRUE)
+  testthat::expect_equal(nrow(all_node_orders(fft_1, quiet = TRUE)), 1L)
+
+})
+
+
+test_that("all_exit_structures() returns 2^(n-1) exit structures", {
+
+  n <- nrow(fft_hd)
+
+  es <- all_exit_structures(fft_hd, quiet = TRUE)
+
+  testthat::expect_true(verify_ffts_df(es))
+  testthat::expect_equal(nrow(es), 2^(n - 1))  # n = 3 -> 4 structures
+
+})
+
+
+test_that("all_node_subsets() returns all 2^n - 1 node subsets", {
+
+  n <- nrow(fft_hd)
+
+  ns <- all_node_subsets(fft_hd, quiet = TRUE)
+
+  testthat::expect_true(verify_ffts_df(ns))
+  testthat::expect_equal(nrow(ns), (2^n) - 1)  # n = 3 -> 7 subsets
+
+})
+
+
+test_that("all_fft_variants() combines subsets, orders, and exit structures", {
+
+  # Use a small 2-node FFT to keep the combinatorics small:
+  fft_2 <- select_nodes(fft_hd, nodes = c(1, 2), quiet = TRUE)
+
+  v <- all_fft_variants(fft_2, quiet = TRUE)
+
+  testthat::expect_true(verify_ffts_df(v))
+  testthat::expect_true(nrow(v) >= nrow(all_node_subsets(fft_2, quiet = TRUE)))
+
+})
+
+
+# - Node-editing feedback paths (quiet = FALSE): ----------
+
+
+test_that("node-editing and enumerating functions run with user feedback (quiet = FALSE)", {
+
+  # quiet = FALSE exercises the cli feedback branches (expect NO error):
+  testthat::expect_error(suppressWarnings(suppressMessages(invisible(capture.output(
+    reorder_nodes(fft_hd, order = c(2, 1, 3), quiet = FALSE))))), NA)
+  testthat::expect_error(suppressWarnings(suppressMessages(invisible(capture.output(
+    flip_exits(fft_hd, nodes = 1, quiet = FALSE))))), NA)
+  testthat::expect_error(suppressWarnings(suppressMessages(invisible(capture.output(
+    drop_nodes(fft_hd, nodes = 2, quiet = FALSE))))), NA)
+  testthat::expect_error(suppressWarnings(suppressMessages(invisible(capture.output(
+    edit_nodes(fft_hd, nodes = 1, direction = "<", threshold = 100, exit = 1, quiet = FALSE))))), NA)
+  testthat::expect_error(suppressWarnings(suppressMessages(invisible(capture.output(
+    add_nodes(fft_hd, nodes = 4, class = "n", cue = "age", direction = ">", threshold = "50", exit = .5, quiet = FALSE))))), NA)
+  testthat::expect_error(suppressWarnings(suppressMessages(invisible(capture.output(
+    all_fft_variants(select_nodes(fft_hd, nodes = c(1, 2), quiet = TRUE), quiet = FALSE))))), NA)
+
+})
+
+
+# - Non-sequential tree IDs and categorical cues: ----------
+
+
+test_that("FFTrees() sorts non-sequential tree IDs in tree.definitions", {
+
+  x    <- FFTrees(diagnosis ~ ., data = heartdisease, quiet = TRUE)
+  defs <- get_fft_df(x)
+
+  d2 <- defs[defs$tree %in% 1:2, ]
+  d2$tree <- c(5, 9)  # non-sequential tree IDs (should be sorted to 1:2)
+
+  y <- FFTrees(object = x, tree.definitions = d2, quiet = TRUE)
+
+  testthat::expect_s3_class(y, "FFTrees")
+  testthat::expect_equal(y$trees$n, 2L)
+  testthat::expect_equal(y$trees$definitions$tree, 1:2)
+
+})
+
+
+test_that("add_nodes() can add a categorical (class 'c') node", {
+
+  x   <- FFTrees(diagnosis ~ ., data = heartdisease, quiet = TRUE)
+  fft <- read_fft_df(get_fft_df(x), tree = 1)
+
+  a <- add_nodes(fft, nodes = nrow(fft) + 1L, class = "c", cue = "sex",
+                 direction = "=", threshold = "1", exit = .5, quiet = TRUE)
+
+  testthat::expect_true(verify_fft_as_df(a))
+  testthat::expect_equal(nrow(a), nrow(fft) + 1L)
+
+})
+
+
 # ----------
 # eof.

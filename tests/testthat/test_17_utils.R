@@ -180,5 +180,123 @@ test_that("replace_NA_vec() / replace_NA_num() replace NAs in numeric data by th
 })
 
 
+# - replace_values(): levels_amount (per-level replacement): ----------
+
+
+test_that("replace_values() replaces per-level amounts for factor and character columns", {
+
+  df <- data.frame(f = factor(rep(c("a", "b", "c"), times = c(4, 4, 2))),
+                   s = rep(c("x", "y"), times = c(6, 4)),
+                   v = 1:10,
+                   stringsAsFactors = FALSE)
+  f0 <- df$f
+  s0 <- df$s
+
+  # Factor column: replace 50% of level "a" (2 of 4) and 100% of level "b" (4 of 4):
+  r1 <- replace_values(df, cols = "f", amount = 0,
+                       levels_amount = list(f = list(a = 0.5, b = 1)))
+
+  testthat::expect_equal(sum(is.na(r1$f[f0 == "a"])), 2)  # 0.5 * 4
+  testthat::expect_equal(sum(is.na(r1$f[f0 == "b"])), 4)  # 1.0 * 4
+  testthat::expect_equal(sum(is.na(r1$f[f0 == "c"])), 0)  # untouched
+
+  # Character column: replace 50% of level "x" (3 of 6); level "y" untouched:
+  r2 <- replace_values(df, cols = "s", amount = 0,
+                       levels_amount = list(s = list(x = 0.5)))
+
+  testthat::expect_equal(sum(is.na(r2$s[s0 == "x"])), 3)  # 0.5 * 6
+  testthat::expect_equal(sum(is.na(r2$s[s0 == "y"])), 0)  # untouched
+
+})
+
+
+test_that("replace_values() validates the levels_amount argument", {
+
+  df <- data.frame(f = factor(rep(c("a", "b", "c"), times = c(4, 4, 2))),
+                   v = 1:10,
+                   stringsAsFactors = FALSE)
+
+  # levels_amount must be a list:
+  testthat::expect_error(replace_values(df, cols = "f", amount = 0, levels_amount = 5), "should be a list")
+
+  # names(levels_amount) must correspond to columns:
+  testthat::expect_error(replace_values(df, cols = "f", amount = 0, levels_amount = list(nope = list(a = 0.5))), "correspond to a column")
+
+  # each named level must exist in the column:
+  testthat::expect_error(replace_values(df, cols = "f", amount = 0, levels_amount = list(f = list(zzz = 0.5))), "present in the corresponding column")
+
+})
+
+
+# - get_exit_type(): ----------
+
+
+test_that("get_exit_type() maps diverse inputs to exit types (0, 1, 0.5)", {
+
+  # Case 1 (exit type 0): 0 / FALSE / "noise" / "left":
+  testthat::expect_equal(get_exit_type(c(0, FALSE, " Left ", " NOISE ", "both")),   c(0, 0, 0, 0, 0.5))
+
+  # Case 2 (exit type 1): 1 / TRUE / "signal" / "right"; "final" -> 0.5:
+  testthat::expect_equal(get_exit_type(c(1, TRUE, " RigHT ", " SIGnal ", "final")), c(1, 1, 1, 1, 0.5))
+
+})
+
+
+# - get_lhs_formula() and get_object_name(): ----------
+
+
+test_that("get_lhs_formula() extracts the criterion name from a formula", {
+
+  testthat::expect_equal(get_lhs_formula(diagnosis ~ .),       "diagnosis")
+  testthat::expect_equal(get_lhs_formula(y ~ x1 + x2),         "y")
+
+})
+
+
+test_that("get_object_name() returns the name of the object passed in", {
+
+  my_var <- 1:3
+  testthat::expect_equal(get_object_name(my_var), "my_var")
+
+})
+
+
+# - add_quotes(): ----------
+
+
+test_that("add_quotes() quotes and comma-separates its input", {
+
+  old <- options(useFancyQuotes = FALSE)  # use plain ASCII quotes
+  on.exit(options(old))
+
+  testthat::expect_equal(add_quotes(c("a", "b")), "'a', 'b'")
+  testthat::expect_equal(add_quotes("x"),         "'x'")
+
+})
+
+
+# - apply_break(): ----------
+
+
+test_that("apply_break() applies each direction (and coerces thresholds)", {
+
+  v <- c(1, 2, 3, 4, 5)
+
+  testthat::expect_equal(apply_break("<",  3, v, "numeric"), c(TRUE,  TRUE,  FALSE, FALSE, FALSE))
+  testthat::expect_equal(apply_break("<=", 3, v, "numeric"), c(TRUE,  TRUE,  TRUE,  FALSE, FALSE))
+  testthat::expect_equal(apply_break(">",  3, v, "numeric"), c(FALSE, FALSE, FALSE, TRUE,  TRUE))
+  testthat::expect_equal(apply_break(">=", 3, v, "numeric"), c(FALSE, FALSE, TRUE,  TRUE,  TRUE))
+
+  # A character threshold is coerced for numeric cues:
+  testthat::expect_equal(apply_break("<=", "3", v, "numeric"), c(TRUE, TRUE, TRUE, FALSE, FALSE))
+
+  # Categorical "=" and "!=" (with a comma-separated threshold set):
+  cv <- c("a", "b", "c")
+  testthat::expect_equal(apply_break("=",  "a,b", cv, "character"), c(TRUE,  TRUE,  FALSE))
+  testthat::expect_equal(apply_break("!=", "b",   cv, "character"), c(TRUE,  FALSE, TRUE))
+
+})
+
+
 # ----------
 # eof.

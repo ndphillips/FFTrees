@@ -134,5 +134,36 @@ test_that("get_bacc_wacc() returns bacc or wacc depending on sens.w", {
 })
 
 
+# - classtable() / add_stats(): input checks and custom goals: ----------
+
+
+test_that("classtable() errors on non-logical input", {
+
+  testthat::expect_error(classtable(prediction_v = 1:3, criterion_v = 1:3, sens.w = 0.5), "must be logical")
+
+})
+
+
+test_that("classtable() and add_stats() compute a custom goal (my.goal / my.goal.fun)", {
+
+  acc <- function(hi, fa, mi, cr){ (hi + cr) / (hi + fa + mi + cr) }  # = accuracy
+
+  pred <- c(TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE)
+  crit <- c(TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, TRUE, FALSE, FALSE)
+
+  ct <- classtable(prediction_v = pred, criterion_v = crit, sens.w = 0.5,
+                   my.goal = "my_acc", my.goal.fun = acc)
+
+  testthat::expect_true("my_acc" %in% names(ct))
+  testthat::expect_equal(ct$my_acc, 0.7)  # (hi + cr) / n = (3 + 4) / 10
+
+  res <- add_stats(data.frame(hi = 3, fa = 1, mi = 2, cr = 4, n = 10), sens.w = 0.5,
+                   my.goal = "my_acc", my.goal.fun = acc)
+
+  testthat::expect_equal(res$my_acc, 0.7)
+
+})
+
+
 # ----------
 # eof.
