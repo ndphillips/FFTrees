@@ -298,5 +298,32 @@ test_that("apply_break() applies each direction (and coerces thresholds)", {
 })
 
 
+# - fact_clean(): ----------
+
+
+test_that("fact_clean() drops only test cases with factor values unseen in training", {
+
+  train    <- data.frame(a = c(1, 2, 3),    g = c("x", "y", "x"), stringsAsFactors = FALSE)
+  test_ok  <- data.frame(a = c(10, 20, 30), g = c("x", "y", "x"), stringsAsFactors = FALSE)  # all seen
+  test_mix <- data.frame(a = c(10, 20, 30), g = c("x", "z", "y"), stringsAsFactors = FALSE)  # "z" unseen (row 2)
+
+  # All values seen in training: keep all rows, no warning:
+  testthat::expect_silent(res_ok <- fact_clean(train, test_ok, show.warning = TRUE))
+  testthat::expect_equal(nrow(res_ok), 3L)
+
+  # One unseen value: drop only that row (not all rows) and warn:
+  testthat::expect_warning(fact_clean(train, test_mix, show.warning = TRUE), "1 out of 3 cases")
+
+  res_mix <- suppressWarnings(fact_clean(train, test_mix, show.warning = TRUE))
+  testthat::expect_equal(nrow(res_mix), 2L)          # row 2 removed
+  testthat::expect_equal(res_mix$g, c("x", "y"))     # kept rows 1 and 3
+
+  # Numeric-only differences never cause removal:
+  test_num <- data.frame(a = c(99, 98, 97), g = c("x", "y", "x"), stringsAsFactors = FALSE)
+  testthat::expect_equal(nrow(fact_clean(train, test_num, show.warning = FALSE)), 3L)
+
+})
+
+
 # ----------
 # eof.
