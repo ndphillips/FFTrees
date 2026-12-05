@@ -1,4 +1,4 @@
-# 10: Tree definitions
+# 08: Tree definitions
 # 2026 12 05
 # ----------
 
@@ -130,6 +130,85 @@ test_that("Can get, edit, collect, and create FFTs from tree.definitions", {
   testthat::expect_is(y, "FFTrees")
   testthat::expect_is(z, "FFTrees")
 
+
+})
+
+
+
+# - Objects for node-level tests: ----------
+
+x_hd    <- FFTrees(diagnosis ~ ., data = heartdisease, quiet = TRUE)
+defs_hd <- get_fft_df(x_hd)
+fft_hd  <- read_fft_df(defs_hd, tree = 1)  # 1 tree (as tidy df, 1 row per node)
+
+
+
+# - Selecting nodes (select_nodes): ----------
+
+
+test_that("select_nodes() keeps selected nodes and resets the final exit", {
+
+  sn <- select_nodes(fft_hd, nodes = c(1, 2), quiet = TRUE)  # drop final node 3
+
+  testthat::expect_equal(nrow(sn), 2L)
+  testthat::expect_equal(as.numeric(sn$exit[nrow(sn)]), 0.5)  # new final exit (exit_types[3])
+  testthat::expect_true(verify_fft_as_df(sn))
+
+  # Selecting all nodes leaves the FFT unchanged:
+  testthat::expect_equal(nrow(select_nodes(fft_hd, nodes = 1:nrow(fft_hd), quiet = TRUE)), nrow(fft_hd))
+
+})
+
+
+test_that("select_nodes() errors when nothing remains", {
+
+  testthat::expect_error(select_nodes(fft_hd, nodes = NA, quiet = TRUE), "Nothing left")
+
+})
+
+
+
+# - Tree-definition round-trips (write/read/add_fft_df): ----------
+
+
+test_that("write_fft_df() and read_fft_df() round-trip a tree definition", {
+
+  def1 <- write_fft_df(fft_hd, tree = 1)
+
+  testthat::expect_s3_class(def1, "data.frame")
+  testthat::expect_equal(nrow(def1), 1L)
+  testthat::expect_equal(def1$nodes, nrow(fft_hd))
+
+  rt <- read_fft_df(def1, tree = 1)
+
+  testthat::expect_equal(nrow(rt), nrow(fft_hd))
+  testthat::expect_equal(as.character(rt$cue), as.character(fft_hd$cue))
+
+})
+
+
+test_that("add_fft_df() combines definitions and renumbers trees", {
+
+  combined <- add_fft_df(write_fft_df(fft_hd, tree = 1), defs_hd)
+
+  testthat::expect_equal(nrow(combined), nrow(defs_hd) + 1L)
+  testthat::expect_equal(combined$tree, 1:(nrow(defs_hd) + 1L))
+
+})
+
+
+
+# - Node-editing error paths: ----------
+
+
+test_that("node-editing functions reject empty results and invalid reorderings", {
+
+  # Dropping all nodes leaves nothing:
+  testthat::expect_error(drop_nodes(fft_hd, nodes = 1:nrow(fft_hd), quiet = TRUE), "Nothing left")
+
+  # reorder_nodes() requires a valid permutation of all nodes:
+  testthat::expect_error(reorder_nodes(fft_hd, order = c(1, 2),     quiet = TRUE), "length")  # wrong length
+  testthat::expect_error(reorder_nodes(fft_hd, order = c(1, 2, 99), quiet = TRUE), "order")   # not a permutation
 
 })
 
