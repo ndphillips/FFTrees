@@ -1,6 +1,6 @@
 # Changelog
 
-## FFTrees 2.1.9004
+## FFTrees 2.1.0.9005
 
 This is the current development version of **FFTrees** at
 <https://github.com/ndphillips/FFTrees>.
@@ -9,10 +9,10 @@ Changes since last release:
 
 ### Major changes
 
-- Restored the rounding of numeric cue threshold values (from earlier
+- Restore the rounding of numeric cue threshold values (from earlier
   versions) via a consistent `digits` parameter:
   - [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md)
-    gained a `digits` argument (Default: `digits = 2`) whose value is
+    gains a `digits` argument (Default: `digits = 2`) whose value is
     stored as `x$params$digits` and passed along with the `FFTrees`
     object `x`.
   - [`fftrees_cuerank()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/fftrees_cuerank.md)
@@ -23,16 +23,45 @@ Changes since last release:
 
 ### Minor changes
 
-- Deprecated the `rounding` argument (in
+- Deprecate the `rounding` argument (in
   [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md)
   and
   [`fftrees_cuerank()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/fftrees_cuerank.md))
   in favor of the consistent `digits` argument. When `rounding` is still
   provided, its value is used as `digits` (with a deprecation warning).
 
+- Unify the internal cost sign convention:
+  [`add_stats()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/add_stats.md)
+  now reports `cost`/`cost_dec` as positive magnitudes (consistent with
+  [`classtable()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/classtable.md)),
+  and cue/tree selection
+  ([`fftrees_cuerank()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/fftrees_cuerank.md)
+  and
+  [`fftrees_grow_fan()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/fftrees_grow_fan.md))
+  now explicitly minimizes `cost` (i.e., maximizes cost efficiency);
+  FFTs selected are unchanged.
+
 ### Details
 
-- Updated documentation.
+Fix minor bugs:
+
+- Fix a bug in
+  [`fact_clean()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/fact_clean.md),
+  which compared a per-row vector to a scalar (via
+  [`all.equal()`](https://rdrr.io/r/base/all.equal.html)) and thus
+  removed *all* test cases whenever the test set had more than one row;
+  it now drops only cases with factor values that were not seen in the
+  training data;
+- Remove a dead code block in
+  [`summary.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/summary.FFTrees.md)
+  that referenced an undefined `params_num` variable and raised an error
+  when summarizing `FFTrees` objects with a weighted-accuracy goal
+  (e.g., `sens.w != .50`, or `goal = "wacc"`).
+
+Maintenance:
+
+- Improve the test suite, boosting code coverage beyond 85%;
+- Update documentation and examples.
 
 ------------------------------------------------------------------------
 
@@ -47,18 +76,18 @@ and fixes some bugs.
 
 ### Breaking changes
 
-- Deprecated all applications of non-FFT competitive algorithms (i.e.,
+- Deprecate all applications of non-FFT competitive algorithms (i.e.,
   LR, SVM, RF) in FFT creation. From now on, consider using dedicated
   packages (such as **parsnip** or **tidymodels**) to create and
   evaluate these models.
 
 ### Major changes
 
-- Added support for handling `NA` values.
+- Add support for handling `NA` values.
 
 ### Minor changes
 
-Plotting:
+Plotting FFTs:
 
 - [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md)
   now labels row of 2x2 confusion matrix as “Prediction” when using
@@ -72,16 +101,18 @@ Plotting:
 
 Decision costs:
 
-- Increased value of `cost_cues_default` from 0 to 1, so that default
-  cue costs correspond to `mcu`.
+- Increase value of `cost_cues_default` from 0 to 1, so that default cue
+  costs correspond to `mcu`.
 
 ### Details
 
-- Fixed bug for missing plot title.
-- Added `@aliases FFTrees-package` to documentation of main
+Maintenance:
+
+- Fix a bug for missing plot title;  
+- Add `@aliases FFTrees-package` to documentation of main
   [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md)
-  function.
-- Removed redundant `data_old` folder.
+  function;
+- Remove redundant `data_old` folder.
 
 The current development version of **FFTrees** is available at
 <https://github.com/ndphillips/FFTrees>.
@@ -101,7 +132,7 @@ Changes since last release:
 
 ### Major changes
 
-- Enabled conversions between tree definition formats and manipulating
+- Enable conversions between tree definition formats and manipulating
   FFT definitions:
   - tree definition and conversion functions: `get_fft_df`,
     `read_fft_df`, `write_fft_df`, `add_fft_df`
@@ -111,8 +142,8 @@ Changes since last release:
 &nbsp;
 
 - Growing FFTs:
-  - enabled `stopping.rule = "statdelta"`
-  - fixed a bug in
+  - enable `stopping.rule = "statdelta"`
+  - fix a bug in
     [`fftrees_grow_fan()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/fftrees_grow_fan.md)
     that prevented `ifan` algorithm from stopping when finding a perfect
     FFT (given the current `goal.chase` parameter)
@@ -129,7 +160,7 @@ Changes since last release:
 
 ### Minor changes
 
-- Added utility functions (and corresponding verification functions):
+- Add utility functions (and corresponding verification functions):
   - [`get_best_tree()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/get_best_tree.md)
     retrieves the ID of the best tree in an `FFTrees` object (given
     `goal`)
@@ -138,22 +169,22 @@ Changes since last release:
     `exit_types`)
   - [`get_fft_df()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/get_fft_df.md)
     retrieves the tree definitions of an `FFTrees` object
-- Added cost information when printing FFTs (with
+- Add cost information when printing FFTs (with
   [`print.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/print.FFTrees.md)).
-- Improved user feedback (by making `quiet` a list with four options).
-- Increased vocabulary for interpreting verbal FFT descriptions (using
+- Improve user feedback (by making `quiet` a list with four options).
+- Increase vocabulary for interpreting verbal FFT descriptions (using
   `my.tree`).
-- Improved documentation of included data (e.g., in
+- Improve documentation of included data (e.g., in
   [`FFTrees.guide()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.guide.md)).
 
 ### Details
 
-- Added global constants and utility functions.
-- Added progress bar of **cli** package (removing dependency on
+- Add global constants and utility functions.
+- Add progress bar of **cli** package (removing dependency on
   **progress**).
-- Added `exit_types` as global constant.
-- Improved data cleaning (consistent for training and test data).
-- Revised documentation, vignettes, and tests.
+- Add `exit_types` as global constant.
+- Improve data cleaning (consistent for training and test data).
+- Revise documentation, vignettes, and tests.
 
 ------------------------------------------------------------------------
 
@@ -170,48 +201,48 @@ Changes since last release:
 
 #### Major changes
 
-- Enabled optimizing for a user-defined `my.goal` on cue and tree levels
+- Enable optimizing for a user-defined `my.goal` on cue and tree levels
   (as defined by `my.goal.fun`).
-- Enabled optimizing for `dprime` on cue and tree levels (by using
+- Enable optimizing for `dprime` on cue and tree levels (by using
   `"dprime"` as `goal.threshold`, `goal.chase`, or `goal` values).
-- Increased vocabulary for interpreting verbal FFT descriptions (using
+- Increase vocabulary for interpreting verbal FFT descriptions (using
   `my.tree`).
-- Improved
+- Improve
   [`summary.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/summary.FFTrees.md)
   function:
-  - Included current goal and cost values (if `"cost"` occurs in goals).
-  - Included criterion base rates (in performance statistics on train
-    and test data).
+  - Include current goal and cost values (if `"cost"` occurs in goals).
+  - Include criterion base rates (in performance statistics on train and
+    test data).
 
 #### Minor changes
 
-- Included `dprime` values in cue level statistics (`x$cues$thresholds`
+- Include `dprime` values in cue level statistics (`x$cues$thresholds`
   and `x$cues$stats`).
-- Included `dprime` values in competition statistics
+- Include `dprime` values in competition statistics
   (`x$competition$train` and `x$competition$test`).
-- Improved user feedback on combinations of goal and cost values.
-- Prepared for modular tree translation and editing functions
+- Improve user feedback on combinations of goal and cost values.
+- Prepare for modular tree translation and editing functions
   (`util_gfft.R`).
-- Prepared for global tree notation separator (`fft_node_sep`).
-- Added decision outcome and cue costs to `asif_results` (in
+- Prepare for global tree notation separator (`fft_node_sep`).
+- Add decision outcome and cue costs to `asif_results` (in
   [`fftrees_grow_fan()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/fftrees_grow_fan.md)).
 
 #### Details
 
-- Added verification functions (for checking integrity of objects and
+- Add verification functions (for checking integrity of objects and
   validity of inputs).
-- Deprecated the `rounding` argument of
+- Deprecate the `rounding` argument of
   [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md).
-- Re-arranged arguments of key functions
+- Re-arrange arguments of key functions
   ([`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md)
   and
   [`fftrees_create()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/fftrees_create.md))
   by functionality.
-- Re-arranged and cleaned code (in main and helper functions).
-- Re-defined local constants as global constants (in `util_const.R`).
-- Revised status badges in `README`.
-- Tweaked plotting parameters.
-- Fixed bugs and revised vignettes.
+- Re-arrange and cleaned code (in main and helper functions).
+- Re-define local constants as global constants (in `util_const.R`).
+- Revise status badges in `README`.
+- Tweak plotting parameters.
+- Fix minor bugs and revise vignettes.
 
 ------------------------------------------------------------------------
 
@@ -227,12 +258,12 @@ Changes since last release:
 
 #### Major changes
 
-- Enabled manually defining FFTs with `tree.definitions` or using FFTs
-  of `object` in
+- Enable manually defining FFTs with `tree.definitions` or using FFTs of
+  `object` in
   [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md).
-- Enabled setting `goal = 'dprime'` to select FFTs in
+- Enable setting `goal = 'dprime'` to select FFTs in
   [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md).
-- Added and improved user feedback (when `quiet = FALSE`).
+- Add and improve user feedback (when `quiet = FALSE`).
 
 #### Minor changes
 
@@ -240,24 +271,24 @@ Changes since last release:
   [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md):
   - Show `n.per.icon` legend when `what = 'icontree'`.
   - Bug fix: Removed clipping of titles and labels.
-  - Tweaked spacing parameters.
+  - Tweak spacing parameters.
 
 &nbsp;
 
-- Trimmed white space from elements in tree definitions (in
+- Trimm white space from elements in tree definitions (in
   `fftrees_apply.R`).
 
-- Added check that cues occur in current data (in
+- Add check that cues occur in current data (in
   `verify_all_cues_in_data()`).
 
 #### Details
 
-- Removed `anova` from **stats** imports.  
-- Replaced `expect_is()` by more precise **testthat** inheritance
+- Remove `anova` from **stats** imports.  
+- Replace `expect_is()` by more precise **testthat** inheritance
   functions.
-- Replaced **crayon** package by **cli** package.
-- Revised documentation and vignettes.
-- Fixed bugs and revised code to increase robustness.
+- Replace **crayon** package by **cli** package.
+- Revise documentation and vignettes.
+- Fix minor bugs and revise code to increase robustness.
 
 ------------------------------------------------------------------------
 
@@ -274,40 +305,40 @@ Changes since last release:
 
 #### Major changes
 
-- Added distinctions between FFTs that “decide” vs. “predict” by using
+- Add distinctions between FFTs that “decide” vs. “predict” by using
   corresponding labels in plots and verbal descriptions.
 
-- Improved plotting and printing FFTs (with
+- Improve plotting and printing FFTs (with
   [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md)
   and
   [`print.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/print.FFTrees.md)):
 
-  - Added new plotting options (e.g., `what = 'all'` vs. `what = 'tree'`
+  - Add new plotting options (e.g., `what = 'all'` vs. `what = 'tree'`
     and `what = 'icontree'`).
-  - Added distinction in header of icon guide between FFTs that “decide”
+  - Add distinction in header of icon guide between FFTs that “decide”
     (for training data) vs. “predict” (for test data).
-  - Enabled applying a tree to new test data when providing a data frame
+  - Enable applying a tree to new test data when providing a data frame
     as `data`.
-  - Enabled passing some graphical parameters (e.g., `col`, `font`,
+  - Enable passing some graphical parameters (e.g., `col`, `font`,
     `adj`) to text of panel titles.
   - Return an invisible `FFTrees` object `x` (to allow re-assigning to
     global `x` when using new test data).
 
 #### Minor changes
 
-- Added `wacc` to measures computed for competing algorithms.
+- Add `wacc` to measures computed for competing algorithms.
 
 - Plotting with
   [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md):
 
-  - Adjusted space for title to width of `main` argument.
-  - Deprecated the `stats` argument.
-  - Moved utility functions to `helper_plot.R`.
+  - Adjust space for title to width of `main` argument.
+  - Deprecate the `stats` argument.
+  - Move utility functions to `helper_plot.R`.
 
 #### Details
 
-- Revised documentation and vignettes.
-- Renamed internal functions and variables.
+- Revise documentation and vignettes.
+- Rename internal functions and variables.
 
 ### 1.7.0
 
@@ -320,48 +351,48 @@ Changes since last release:
 
 #### Major changes
 
-- Improved functionality of
+- Improve functionality of
   [`print.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/print.FFTrees.md):
-  - Added `data` argument to print an FFT’s training performance (by
+  - Add `data` argument to print an FFT’s training performance (by
     default) or prediction performance (when test data is available).
-  - Enabled setting `tree` to `"best.train"` or `"best.test"` (as when
+  - Enable setting `tree` to `"best.train"` or `"best.test"` (as when
     plotting FFTs).  
   - Reporting `bacc` or `wacc` in *Accuracy* section (and `sens.w`, if
     deviating from the default of 0.50).
-  - Improved readability of 2x2 confusion table (by right-justifying
+  - Improve readability of 2x2 confusion table (by right-justifying
     digits).
-  - Moved cost information from *Accuracy* to *Speed, Frugality, and
+  - Move cost information from *Accuracy* to *Speed, Frugality, and
     Cost* section.
 
 &nbsp;
 
-- Fixed bugs and improved functionality of
+- Fix bugs and improve functionality of
   [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md):
-  - Improved plot for `what = 'ROC'` analogous to `what = 'cues'`.
+  - Improve plot for `what = 'ROC'` analogous to `what = 'cues'`.
   - Reporting `bacc` or `wacc` in *Accuracy* section (and `sens.w`
     value, if deviating from the default of 0.50).
-  - Fixed bug to re-enable setting `tree` to `"best.train"` or
+  - Fix bug to re-enable setting `tree` to `"best.train"` or
     `"best.test"`.
-  - Fixed bug to show correct point labels in ROC curve panel.
+  - Fix bug to show correct point labels in ROC curve panel.
 
 &nbsp;
 
-- Fixed bugs and improved functionality of
+- Fix bugs and improve functionality of
   [`showcues()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/showcues.md):
   - Using current goal of object `x` as cue ranking criterion (rather
     than always using `wacc`).
   - Subtitle now shows `sens.w` value when `goal == 'wacc'`.
   - Cue legend now accommodates 0 \< `top` \< 10.
-  - Removed redundant `data` argument (as `FFTrees` objects only contain
+  - Remove redundant `data` argument (as `FFTrees` objects only contain
     cue training data).
-  - Added `alt.goal` argument (to allow ranking cue accuracies by
+  - Add `alt.goal` argument (to allow ranking cue accuracies by
     alternative goals).
-  - Added `quiet` argument (to hide feedback messages).
-  - Added subtitle (to signal current cue accuracy ranking criterion).
+  - Add `quiet` argument (to hide feedback messages).
+  - Add subtitle (to signal current cue accuracy ranking criterion).
 
 &nbsp;
 
-- Improved version of
+- Improve version of
   [`summary.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/summary.FFTrees.md):
   - Print tree performance summary and goal information (on the
     console).
@@ -369,25 +400,25 @@ Changes since last release:
 
 &nbsp;
 
-- Fixed a bug that forced reversals of final exits in the final node
-  when manually creating FFTs with `my.tree` or
+- Fix a bug that forced reversals of final exits in the final node when
+  manually creating FFTs with `my.tree` or
   [`fftrees_wordstofftrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/fftrees_wordstofftrees.md).
 
 #### Minor changes
 
-- Changed tree statistics for test data from data frames to tibbles.
-- Improved feedback on missing decision labels when creating FFTs from
+- Change tree statistics for test data from data frames to tibbles.
+- Improve feedback on missing decision labels when creating FFTs from
   descriptions with `my.tree` or
   [`fftrees_wordstofftrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/fftrees_wordstofftrees.md).
-- Deprecated the `store.data` argument of
+- Deprecate the `store.data` argument of
   [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md).
 
 #### Details
 
-- Changed primary package maintainer to Hansjoerg Neth, but Nathaniel
+- Change primary package maintainer to Hansjoerg Neth, but Nathaniel
   Phillips is still on board.
-- Revised text, examples, and links in vignettes.
-- Reduced clutter by recycling code and combining files.
+- Revise text, examples, and links in vignettes.
+- Reduce clutter by recycling code and combining files.
 - Cleanup of code and documentation.
 
 ------------------------------------------------------------------------
@@ -401,7 +432,7 @@ Changes since last release:
 
 ### 1.6.6
 
-- Fixed bug causing
+- Fix a bug causing
   [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md)
   to not display plots properly.
 
@@ -443,14 +474,14 @@ Changes since last release:
 
 ### 1.5.7
 
-- Officially deprecated the `"max"` and `"zigzag"` algorithms.
+- Officially deprecate the `"max"` and `"zigzag"` algorithms.
 - Minor cleanup throughout.
 
 ### 1.5.0
 
-- Fixed warnings for CRAN submission.
+- Fix warnings for CRAN submission.
 - `FFTrees` objects now have a nicer internal structure.
-- Added tests throughout (finally).
+- Add tests throughout (finally).
 - Extensive code cleanup, which should speed things up.
 - New print method includes an ASCII confusion matrix.
 
@@ -481,54 +512,51 @@ Changes since last release:
 
 ### 1.3.4
 
-- Added class probability predictions with
+- Add class probability predictions with
   `predict.FFTrees(type = "prob")`.
 
-- Updated
+- Update
   [`print.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/print.FFTrees.md)
   to display FFT [\#1](https://github.com/ndphillips/FFTrees/issues/1)
   ‘in words’ (from the `inwords(x)` function).
 
 ### 1.3.3
 
-- Added `show.X` arguments to
+- Add `show.X` arguments to
   [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md)
-  that allow you to selectively turn on or turn off elements when
-  plotting an `FFTrees` object.
+  that allow turning on or turning off elements when plotting an
+  `FFTrees` object.
 
-- Added `label.tree`, `label.performance` arguments to
+- Add `label.tree`, `label.performance` arguments to
   [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md)
-  that allow you to specify plot (sub) labels.
+  that allow specifying plot (sub) labels.
 
-- Bug fixes:
-
-  - Issues when passing an existing `FFTrees` object to a new call to
-    [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md).
+- Fix a bug in passing an existing `FFTrees` object to a new call to
+  [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md).
 
 ### 1.3.0
 
 - Many additional vignettes (e.g.; *Accuracy Statistics and Heart
   Disease Tutorial*) and updates to existing vignettes.
 
-- Added `cost.outcomes` and `cost.cues` to allow the user to specify
-  specify the cost of outcomes and cues. Also added a `cost` statistic
-  throughout outputs.
+- Add `cost.outcomes` and `cost.cues` to allow specifying the cost of
+  outcomes and cues. Also add a `cost` statistic throughout outputs.
 
-- Added
+- Add
   [`inwords()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/inwords.md),
   a function that converts an `FFTrees` object to words.
 
-- Added `my.tree` argument to
+- Add `my.tree` argument to
   [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md)
-  that allows the user to specify an FFT verbally.  
+  that allows specifying an FFT verbally.  
   E.g.,
   `my.tree = 'If age > 30, predict True. If sex = {m}, predict False. Otherwise, predict True'`.
 
-- Added positive predictive value `ppv`, negative predictive value `npv`
+- Add positive predictive value `ppv`, negative predictive value `npv`
   and balanced predictive value `bpv`, as primary accuracy statistics
   throughout.
 
-- Added support for two FFT construction algorithms from Martignon et
+- Add support for two FFT construction algorithms from Martignon et
   al. (2008): `"zigzag"` and `"max"`. The algorithms are contained in
   the file `heuristic_algorithm.R` and can be implemented in
   [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md)
@@ -540,41 +568,41 @@ Changes since last release:
 
 ### 1.2.3
 
-- Added `sens.w` argument to allow differential weighting of
-  sensitivities and specificities when selecting and applying trees.
+- Add `sens.w` argument to allow differential weighting of sensitivities
+  and specificities when selecting and applying trees.
 
-- Fixed bug in calculating importance weightings from `FFForest()`
+- Fix bug in calculating importance weightings from `FFForest()`
   outputs.
 
 ### 1.2.0
 
-- Changed wording of statistics throughout package: `hr` (*hit rate*)
-  and `far` (*false alarm rate*) (based on the classification frequency
+- Change wording of statistics throughout package: `hr` (*hit rate*) and
+  `far` (*false alarm rate*) (based on the classification frequency
   values `hi` and `fa`), are now `sens` for *sensitivity* and `spec` for
   *specificity* (1 $`-`$`far`), respectively.
 
-- The `rank.method` argument is now deprecated. Use `algorithm` instead.
+- Deprecate the `rank.method` argument: Use `algorithm` instead.
 
-- Added a `stats` argument to
+- Add a `stats` argument to
   [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md).
   When `stats = FALSE`, only the tree will be plotted without reference
   to any statistical output.
 
-- Grouped all competitive algorithm results (regression, cart, random
+- Group all competitive algorithm results (regression, cart, random
   forests, support vector machines) to the new `x.fft$comp` slot rather
   than a separate first level list for each algorithm. Also replaced
   separate algorithm wrappers with one general `comp_pred()` wrapper
   function.
 
-- Added `FFForest()`, a function for creating forests of FFTs, and
+- Add `FFForest()`, a function for creating forests of FFTs, and
   `plot.FFForest()`, for visualizing forests of FFTs. (This function is
   experimental and still in development.)
 
-- Added random forests and support vector machines for comparison in
+- Add random forests and support vector machines for comparison in
   [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md)
   using the **randomForest** and **e1071** packages.
 
-- Changed logistic regression algorithm from the default
+- Change logistic regression algorithm from the default
   [`glm()`](https://rdrr.io/r/stats/glm.html) version to `glmnet()` for
   a regularized version.
 
@@ -582,23 +610,21 @@ Changes since last release:
   now returns a vector of predictions for a specific tree rather than
   creating an entirely new `FFTrees` object.
 
-- You can now plot cue accuracies within the
+- Enable plotting cue accuracies within
   [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md)
-  function by including the `plot.FFTrees(what = 'cues')` argument.
-  (This replaces the former
+  by a `what = 'cues'` argument. (This replaces the former
   [`showcues()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/showcues.md)
   function.)
 
 - Many cosmetic changes to
   [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md)
-  (e.g.; gray levels, more distinct classification balls). You can also
-  control whether the results from competing algorithms are displayed or
-  not with the `comp` argument.
+  (e.g.; gray levels, more distinct classification balls). Enable
+  displaying or hiding results from competing algorithms by a `comp`
+  argument.
 
 - Bug-fixes:
 
-  - Fixed a bug where levels with no classifications are not plotted
-    correctly.
+  - Fix a bug in plotting levels without classifications.
 
 ------------------------------------------------------------------------
 
@@ -611,19 +637,20 @@ Changes since last release:
 
 - Bug-fixes:
 
-  - You can (and should!) now have a column of NAs for the criterion in
-    test datasets to represent data where the criterion is unknown.
+  - We now can (and should!) have a column of `NA` values for the
+    criterion in test datasets to represent data where the criterion is
+    unknown.
   - [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md)
     now supports a single predictor (e.g.; `formula = diagnosis ~ age`)
-    which previously did not work.
+    which previously failed.
 
 ### 1.1.6
 
-- Streamlined code to improve cohesion between functions. This may cause
+- Streamline code to improve cohesion between functions. This may cause
   issues with `FFTrees` objects created with earlier versions of the
   package. They will need to be re-created.
 
-- Updated, clearer
+- Add a clearer
   [`print.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/print.FFTrees.md)
   method to see important info about an `FFTrees` object in matrix
   format.
@@ -647,12 +674,12 @@ Changes since last release:
 
 - Bug-fixes:
   - Plotting no longer fails when there is only one branch in the tree.
-  - Changed `which.tree` argument in
+  - Change `which.tree` argument in
     [`plot.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/plot.FFTrees.md)
     to `tree` to conform to blog posts.
   - [`predict.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/predict.FFTrees.md)
     now works better with `tibble` inputs.
-- Changed the `fft` label to `FFTrees` throughout the package to avoid
+- Change the `fft` label to `FFTrees` throughout the package to avoid
   confusion with fast fourier transform. Thus, the main tree building
   function is now
   [`FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/FFTrees.md)
@@ -660,4 +687,4 @@ Changes since last release:
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` last updated on 2026-12-01.\]
+\[File `NEWS.md` last updated on 2026-12-05.\]

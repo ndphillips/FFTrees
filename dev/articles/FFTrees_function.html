@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FFTrees</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.1.0.9004</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.1.0.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
                         <h4 data-toc-skip class="author">Nathaniel
 Phillips and Hansjörg Neth</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-05</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/ndphillips/FFTrees/blob/master/vignettes/FFTrees_function.Rmd" class="external-link"><code>vignettes/FFTrees_function.Rmd</code></a></small>
       <div class="d-none name"><code>FFTrees_function.Rmd</code></div>
@@ -449,20 +449,20 @@ training data):</p>
 <span><span class="co">#&gt; 11 0.6785714 0.6250000 0.7307692 0.6800000 0.6801948 0.6801948 0.9297212</span></span>
 <span><span class="co">#&gt; 12 0.7738095 0.7121212 0.7738095 0.7466667 0.7429654 0.7429654 1.3009993</span></span>
 <span><span class="co">#&gt; 13 0.8095238 0.7460317 0.7816092 0.7666667 0.7608225 0.7608225 1.4243467</span></span>
-<span><span class="co">#&gt;      cost_dec      cost cost_cue</span></span>
-<span><span class="co">#&gt; 1  -0.3333333 -1.333333        1</span></span>
-<span><span class="co">#&gt; 2  -0.4066667 -1.406667        1</span></span>
-<span><span class="co">#&gt; 3  -0.2400000 -1.240000        1</span></span>
-<span><span class="co">#&gt; 4  -0.4000000 -1.400000        1</span></span>
-<span><span class="co">#&gt; 5  -0.4066667 -1.406667        1</span></span>
-<span><span class="co">#&gt; 6  -0.4333333 -1.433333        1</span></span>
-<span><span class="co">#&gt; 7  -0.4000000 -1.400000        1</span></span>
-<span><span class="co">#&gt; 8  -0.3400000 -1.340000        1</span></span>
-<span><span class="co">#&gt; 9  -0.3266667 -1.326667        1</span></span>
-<span><span class="co">#&gt; 10 -0.3133333 -1.313333        1</span></span>
-<span><span class="co">#&gt; 11 -0.3200000 -1.320000        1</span></span>
-<span><span class="co">#&gt; 12 -0.2533333 -1.253333        1</span></span>
-<span><span class="co">#&gt; 13 -0.2333333 -1.233333        1</span></span></code></pre>
+<span><span class="co">#&gt;     cost_dec     cost cost_cue</span></span>
+<span><span class="co">#&gt; 1  0.3333333 1.333333        1</span></span>
+<span><span class="co">#&gt; 2  0.4066667 1.406667        1</span></span>
+<span><span class="co">#&gt; 3  0.2400000 1.240000        1</span></span>
+<span><span class="co">#&gt; 4  0.4000000 1.400000        1</span></span>
+<span><span class="co">#&gt; 5  0.4066667 1.406667        1</span></span>
+<span><span class="co">#&gt; 6  0.4333333 1.433333        1</span></span>
+<span><span class="co">#&gt; 7  0.4000000 1.400000        1</span></span>
+<span><span class="co">#&gt; 8  0.3400000 1.340000        1</span></span>
+<span><span class="co">#&gt; 9  0.3266667 1.326667        1</span></span>
+<span><span class="co">#&gt; 10 0.3133333 1.313333        1</span></span>
+<span><span class="co">#&gt; 11 0.3200000 1.320000        1</span></span>
+<span><span class="co">#&gt; 12 0.2533333 1.253333        1</span></span>
+<span><span class="co">#&gt; 13 0.2333333 1.233333        1</span></span></code></pre>
 <p>We can also visualize the cue accuracies for the training data (in
 ROC space, i.e., showing each cue’s hit rate by its false alarm rate) by
 calling <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> with the <code>what = "cues"</code>

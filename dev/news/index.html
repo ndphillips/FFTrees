@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FFTrees</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.1.0.9004</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.1.0.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,25 +42,33 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.9004" id="fftrees-219004">FFTrees 2.1.9004<a class="anchor" aria-label="anchor" href="#fftrees-219004"></a></h2>
+<h2 class="pkg-version" data-toc-text="2.1.0.9005" id="fftrees-2109005">FFTrees 2.1.0.9005<a class="anchor" aria-label="anchor" href="#fftrees-2109005"></a></h2>
 <p>This is the current development version of <strong>FFTrees</strong> at <a href="https://github.com/ndphillips/FFTrees" class="external-link uri">https://github.com/ndphillips/FFTrees</a>.</p>
 <p>Changes since last release:</p>
+<!-- Major: -->
 <div class="section level3">
-<h3 id="major-changes-2-1-9004">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-1-9004"></a></h3>
-<ul><li>Restored the rounding of numeric cue threshold values (from earlier versions) via a consistent <code>digits</code> parameter:
+<h3 id="major-changes-2-1-0-9005">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-1-0-9005"></a></h3>
+<ul><li>Restore the rounding of numeric cue threshold values (from earlier versions) via a consistent <code>digits</code> parameter:
 <ul><li>
-<code><a href="../reference/FFTrees.html">FFTrees()</a></code> gained a <code>digits</code> argument (Default: <code>digits = 2</code>) whose value is stored as <code>x$params$digits</code> and passed along with the <code>FFTrees</code> object <code>x</code>.</li>
+<code><a href="../reference/FFTrees.html">FFTrees()</a></code> gains a <code>digits</code> argument (Default: <code>digits = 2</code>) whose value is stored as <code>x$params$digits</code> and passed along with the <code>FFTrees</code> object <code>x</code>.</li>
 <li>
 <code><a href="../reference/fftrees_cuerank.html">fftrees_cuerank()</a></code> and <code><a href="../reference/fftrees_ffttowords.html">fftrees_ffttowords()</a></code> now use <code>x$params$digits</code> (by default) to round numeric cue thresholds.</li>
 </ul></li>
-</ul></div>
+</ul><!-- Minor: --></div>
 <div class="section level3">
-<h3 id="minor-changes-2-1-9004">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-1-9004"></a></h3>
-<ul><li>Deprecated the <code>rounding</code> argument (in <code><a href="../reference/FFTrees.html">FFTrees()</a></code> and <code><a href="../reference/fftrees_cuerank.html">fftrees_cuerank()</a></code>) in favor of the consistent <code>digits</code> argument. When <code>rounding</code> is still provided, its value is used as <code>digits</code> (with a deprecation warning).</li>
-</ul></div>
+<h3 id="minor-changes-2-1-0-9005">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-1-0-9005"></a></h3>
+<ul><li><p>Deprecate the <code>rounding</code> argument (in <code><a href="../reference/FFTrees.html">FFTrees()</a></code> and <code><a href="../reference/fftrees_cuerank.html">fftrees_cuerank()</a></code>) in favor of the consistent <code>digits</code> argument. When <code>rounding</code> is still provided, its value is used as <code>digits</code> (with a deprecation warning).</p></li>
+<li><p>Unify the internal cost sign convention: <code><a href="../reference/add_stats.html">add_stats()</a></code> now reports <code>cost</code>/<code>cost_dec</code> as positive magnitudes (consistent with <code><a href="../reference/classtable.html">classtable()</a></code>), and cue/tree selection (<code><a href="../reference/fftrees_cuerank.html">fftrees_cuerank()</a></code> and <code><a href="../reference/fftrees_grow_fan.html">fftrees_grow_fan()</a></code>) now explicitly minimizes <code>cost</code> (i.e., maximizes cost efficiency); FFTs selected are unchanged.</p></li>
+</ul><!-- Details: --></div>
 <div class="section level3">
-<h3 id="details-2-1-9004">Details<a class="anchor" aria-label="anchor" href="#details-2-1-9004"></a></h3>
-<ul><li>Updated documentation.</li>
+<h3 id="details-2-1-0-9005">Details<a class="anchor" aria-label="anchor" href="#details-2-1-0-9005"></a></h3>
+<!-- Bug fixes: -->
+<p>Fix minor bugs:</p>
+<ul><li>Fix a bug in <code><a href="../reference/fact_clean.html">fact_clean()</a></code>, which compared a per-row vector to a scalar (via <code><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal()</a></code>) and thus removed <em>all</em> test cases whenever the test set had more than one row; it now drops only cases with factor values that were not seen in the training data;</li>
+<li>Remove a dead code block in <code><a href="../reference/summary.FFTrees.html">summary.FFTrees()</a></code> that referenced an undefined <code>params_num</code> variable and raised an error when summarizing <code>FFTrees</code> objects with a weighted-accuracy goal (e.g., <code>sens.w != .50</code>, or <code>goal = "wacc"</code>).</li>
+</ul><!-- Package maintenance: --><p>Maintenance:</p>
+<ul><li>Improve the test suite, boosting code coverage beyond 85%;</li>
+<li>Update documentation and examples.</li>
 </ul><!-- Previous versions: --><hr></div>
 </div>
     <div class="section level2">
@@ -68,15 +76,15 @@
 <p><strong>FFTrees</strong> version 2.1.0 was released <a href="https://CRAN.R-project.org/package=FFTrees" class="external-link">on CRAN</a> [on 2025-09-03]. This version reduces non-essential functionality, increases robustness, and fixes some bugs.</p>
 <div class="section level3">
 <h3 id="breaking-changes-2-1-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-2-1-0"></a></h3>
-<ul><li>Deprecated all applications of non-FFT competitive algorithms (i.e., LR, SVM, RF) in FFT creation. From now on, consider using dedicated packages (such as <strong>parsnip</strong> or <strong>tidymodels</strong>) to create and evaluate these models.</li>
+<ul><li>Deprecate all applications of non-FFT competitive algorithms (i.e., LR, SVM, RF) in FFT creation. From now on, consider using dedicated packages (such as <strong>parsnip</strong> or <strong>tidymodels</strong>) to create and evaluate these models.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="major-changes-2-1-0">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-1-0"></a></h3>
-<ul><li>Added support for handling <code>NA</code> values.</li>
+<ul><li>Add support for handling <code>NA</code> values.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="minor-changes-2-1-0">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-1-0"></a></h3>
-<p>Plotting:</p>
+<p>Plotting FFTs:</p>
 <ul><li>
 <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> now labels row of 2x2 confusion matrix as “Prediction” when using “test” data.</li>
 <li>
@@ -84,13 +92,15 @@
 <li>
 <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> now has a <code>grayscale</code> argument which, if TRUE, creates a gray scale plot.</li>
 </ul><!-- Costs: --><p>Decision costs:</p>
-<ul><li>Increased value of <code>cost_cues_default</code> from 0 to 1, so that default cue costs correspond to <code>mcu</code>.</li>
+<ul><li>Increase value of <code>cost_cues_default</code> from 0 to 1, so that default cue costs correspond to <code>mcu</code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="details-2-1-0">Details<a class="anchor" aria-label="anchor" href="#details-2-1-0"></a></h3>
-<ul><li>Fixed bug for missing plot title.</li>
-<li>Added <code>@aliases FFTrees-package</code> to documentation of main <code><a href="../reference/FFTrees.html">FFTrees()</a></code> function.</li>
-<li>Removed redundant <code>data_old</code> folder.</li>
+<!-- Package maintenance: -->
+<p>Maintenance:</p>
+<ul><li>Fix a bug for missing plot title;<br></li>
+<li>Add <code>@aliases FFTrees-package</code> to documentation of main <code><a href="../reference/FFTrees.html">FFTrees()</a></code> function;</li>
+<li>Remove redundant <code>data_old</code> folder.</li>
 </ul><!-- Development version: --><p>The current development version of <strong>FFTrees</strong> is available at <a href="https://github.com/ndphillips/FFTrees" class="external-link uri">https://github.com/ndphillips/FFTrees</a>.</p>
 <!-- Previous versions: -->
 <hr></div>
@@ -104,16 +114,16 @@
 <div class="section level3">
 <h3 id="major-changes-2-0-0">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-0-0"></a></h3>
 <!-- gfft: Converting and manipulating FFTs -->
-<ul><li>Enabled conversions between tree definition formats and manipulating FFT definitions:
+<ul><li>Enable conversions between tree definition formats and manipulating FFT definitions:
 <ul><li>tree definition and conversion functions: <code>get_fft_df</code>, <code>read_fft_df</code>, <code>write_fft_df</code>, <code>add_fft_df</code>
 </li>
 <li>tree trimming functions: <code>add_nodes</code>, <code>drop_nodes</code>, <code>edit_nodes</code>, <code>flip_exits</code>, <code>reorder_nodes</code>, <code>select_nodes</code>
 </li>
 </ul></li>
 </ul><!-- Growing FFTs: Stopping rules: --><ul><li>Growing FFTs:
-<ul><li>enabled <code>stopping.rule = "statdelta"</code>
+<ul><li>enable <code>stopping.rule = "statdelta"</code>
 </li>
-<li>fixed a bug in <code><a href="../reference/fftrees_grow_fan.html">fftrees_grow_fan()</a></code> that prevented <code>ifan</code> algorithm from stopping when finding a perfect FFT (given the current <code>goal.chase</code> parameter)</li>
+<li>fix a bug in <code><a href="../reference/fftrees_grow_fan.html">fftrees_grow_fan()</a></code> that prevented <code>ifan</code> algorithm from stopping when finding a perfect FFT (given the current <code>goal.chase</code> parameter)</li>
 </ul></li>
 </ul><!-- NA handling: --><ul><li>Handling missing inputs (<code>NA</code> values) in data:
 <ul><li>
@@ -126,7 +136,7 @@
 </ul><!-- Minor: --></div>
 <div class="section level3">
 <h3 id="minor-changes-2-0-0">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-0-0"></a></h3>
-<ul><li>Added utility functions (and corresponding verification functions):
+<ul><li>Add utility functions (and corresponding verification functions):
 <ul><li>
 <code><a href="../reference/get_best_tree.html">get_best_tree()</a></code> retrieves the ID of the best tree in an <code>FFTrees</code> object (given <code>goal</code>)</li>
 <li>
@@ -134,18 +144,18 @@
 <li>
 <code><a href="../reference/get_fft_df.html">get_fft_df()</a></code> retrieves the tree definitions of an <code>FFTrees</code> object</li>
 </ul></li>
-<li>Added cost information when printing FFTs (with <code><a href="../reference/print.FFTrees.html">print.FFTrees()</a></code>).</li>
-<li>Improved user feedback (by making <code>quiet</code> a list with four options).</li>
-<li>Increased vocabulary for interpreting verbal FFT descriptions (using <code>my.tree</code>).</li>
-<li>Improved documentation of included data (e.g., in <code><a href="../reference/FFTrees.guide.html">FFTrees.guide()</a></code>).</li>
+<li>Add cost information when printing FFTs (with <code><a href="../reference/print.FFTrees.html">print.FFTrees()</a></code>).</li>
+<li>Improve user feedback (by making <code>quiet</code> a list with four options).</li>
+<li>Increase vocabulary for interpreting verbal FFT descriptions (using <code>my.tree</code>).</li>
+<li>Improve documentation of included data (e.g., in <code><a href="../reference/FFTrees.guide.html">FFTrees.guide()</a></code>).</li>
 </ul><!-- Details: --></div>
 <div class="section level3">
 <h3 id="details-2-0-0">Details<a class="anchor" aria-label="anchor" href="#details-2-0-0"></a></h3>
-<ul><li>Added global constants and utility functions.</li>
-<li>Added progress bar of <strong>cli</strong> package (removing dependency on <strong>progress</strong>).</li>
-<li>Added <code>exit_types</code> as global constant.</li>
-<li>Improved data cleaning (consistent for training and test data).</li>
-<li>Revised documentation, vignettes, and tests.</li>
+<ul><li>Add global constants and utility functions.</li>
+<li>Add progress bar of <strong>cli</strong> package (removing dependency on <strong>progress</strong>).</li>
+<li>Add <code>exit_types</code> as global constant.</li>
+<li>Improve data cleaning (consistent for training and test data).</li>
+<li>Revise documentation, vignettes, and tests.</li>
 </ul><!-- Previous versions: --><hr></div>
 </div>
     <div class="section level2">
@@ -158,33 +168,33 @@
 <!-- Major: -->
 <div class="section level4">
 <h4 id="major-changes-1-9">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-9"></a></h4>
-<ul><li>Enabled optimizing for a user-defined <code>my.goal</code> on cue and tree levels (as defined by <code>my.goal.fun</code>).</li>
-<li>Enabled optimizing for <code>dprime</code> on cue and tree levels (by using <code>"dprime"</code> as <code>goal.threshold</code>, <code>goal.chase</code>, or <code>goal</code> values).</li>
-<li>Increased vocabulary for interpreting verbal FFT descriptions (using <code>my.tree</code>).</li>
-<li>Improved <code><a href="../reference/summary.FFTrees.html">summary.FFTrees()</a></code> function:
-<ul><li>Included current goal and cost values (if <code>"cost"</code> occurs in goals).</li>
-<li>Included criterion base rates (in performance statistics on train and test data).</li>
+<ul><li>Enable optimizing for a user-defined <code>my.goal</code> on cue and tree levels (as defined by <code>my.goal.fun</code>).</li>
+<li>Enable optimizing for <code>dprime</code> on cue and tree levels (by using <code>"dprime"</code> as <code>goal.threshold</code>, <code>goal.chase</code>, or <code>goal</code> values).</li>
+<li>Increase vocabulary for interpreting verbal FFT descriptions (using <code>my.tree</code>).</li>
+<li>Improve <code><a href="../reference/summary.FFTrees.html">summary.FFTrees()</a></code> function:
+<ul><li>Include current goal and cost values (if <code>"cost"</code> occurs in goals).</li>
+<li>Include criterion base rates (in performance statistics on train and test data).</li>
 </ul></li>
 </ul><!-- Minor: --></div>
 <div class="section level4">
 <h4 id="minor-changes-1-9">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-9"></a></h4>
-<ul><li>Included <code>dprime</code> values in cue level statistics (<code>x$cues$thresholds</code> and <code>x$cues$stats</code>).</li>
-<li>Included <code>dprime</code> values in competition statistics (<code>x$competition$train</code> and <code>x$competition$test</code>).</li>
-<li>Improved user feedback on combinations of goal and cost values.</li>
-<li>Prepared for modular tree translation and editing functions (<code>util_gfft.R</code>).</li>
-<li>Prepared for global tree notation separator (<code>fft_node_sep</code>).</li>
-<li>Added decision outcome and cue costs to <code>asif_results</code> (in <code><a href="../reference/fftrees_grow_fan.html">fftrees_grow_fan()</a></code>).</li>
+<ul><li>Include <code>dprime</code> values in cue level statistics (<code>x$cues$thresholds</code> and <code>x$cues$stats</code>).</li>
+<li>Include <code>dprime</code> values in competition statistics (<code>x$competition$train</code> and <code>x$competition$test</code>).</li>
+<li>Improve user feedback on combinations of goal and cost values.</li>
+<li>Prepare for modular tree translation and editing functions (<code>util_gfft.R</code>).</li>
+<li>Prepare for global tree notation separator (<code>fft_node_sep</code>).</li>
+<li>Add decision outcome and cue costs to <code>asif_results</code> (in <code><a href="../reference/fftrees_grow_fan.html">fftrees_grow_fan()</a></code>).</li>
 </ul><!-- Details: --></div>
 <div class="section level4">
 <h4 id="details-1-9">Details<a class="anchor" aria-label="anchor" href="#details-1-9"></a></h4>
-<ul><li>Added verification functions (for checking integrity of objects and validity of inputs).</li>
-<li>Deprecated the <code>rounding</code> argument of <code><a href="../reference/FFTrees.html">FFTrees()</a></code>.</li>
-<li>Re-arranged arguments of key functions (<code><a href="../reference/FFTrees.html">FFTrees()</a></code> and <code><a href="../reference/fftrees_create.html">fftrees_create()</a></code>) by functionality.</li>
-<li>Re-arranged and cleaned code (in main and helper functions).</li>
-<li>Re-defined local constants as global constants (in <code>util_const.R</code>).</li>
-<li>Revised status badges in <code>README</code>.</li>
-<li>Tweaked plotting parameters.</li>
-<li>Fixed bugs and revised vignettes.</li>
+<ul><li>Add verification functions (for checking integrity of objects and validity of inputs).</li>
+<li>Deprecate the <code>rounding</code> argument of <code><a href="../reference/FFTrees.html">FFTrees()</a></code>.</li>
+<li>Re-arrange arguments of key functions (<code><a href="../reference/FFTrees.html">FFTrees()</a></code> and <code><a href="../reference/fftrees_create.html">fftrees_create()</a></code>) by functionality.</li>
+<li>Re-arrange and cleaned code (in main and helper functions).</li>
+<li>Re-define local constants as global constants (in <code>util_const.R</code>).</li>
+<li>Revise status badges in <code>README</code>.</li>
+<li>Tweak plotting parameters.</li>
+<li>Fix minor bugs and revise vignettes.</li>
 </ul><!-- Previous versions: --><hr></div>
 </div>
 </div>
@@ -197,27 +207,27 @@
 <p>Changes since last release:</p>
 <div class="section level4">
 <h4 id="major-changes-1-8">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-8"></a></h4>
-<ul><li>Enabled manually defining FFTs with <code>tree.definitions</code> or using FFTs of <code>object</code> in <code><a href="../reference/FFTrees.html">FFTrees()</a></code>.</li>
-<li>Enabled setting <code>goal = 'dprime'</code> to select FFTs in <code><a href="../reference/FFTrees.html">FFTrees()</a></code>.</li>
-<li>Added and improved user feedback (when <code>quiet = FALSE</code>).</li>
+<ul><li>Enable manually defining FFTs with <code>tree.definitions</code> or using FFTs of <code>object</code> in <code><a href="../reference/FFTrees.html">FFTrees()</a></code>.</li>
+<li>Enable setting <code>goal = 'dprime'</code> to select FFTs in <code><a href="../reference/FFTrees.html">FFTrees()</a></code>.</li>
+<li>Add and improve user feedback (when <code>quiet = FALSE</code>).</li>
 </ul><!-- Minor: --></div>
 <div class="section level4">
 <h4 id="minor-changes-1-8">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-8"></a></h4>
 <ul><li>Plotting FFTs with <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code>:
 <ul><li>Show <code>n.per.icon</code> legend when <code>what = 'icontree'</code>.</li>
 <li>Bug fix: Removed clipping of titles and labels.</li>
-<li>Tweaked spacing parameters.</li>
+<li>Tweak spacing parameters.</li>
 </ul></li>
-</ul><!-- Blank line. --><ul><li><p>Trimmed white space from elements in tree definitions (in <code>fftrees_apply.R</code>).</p></li>
-<li><p>Added check that cues occur in current data (in <code>verify_all_cues_in_data()</code>).</p></li>
+</ul><!-- Blank line. --><ul><li><p>Trimm white space from elements in tree definitions (in <code>fftrees_apply.R</code>).</p></li>
+<li><p>Add check that cues occur in current data (in <code>verify_all_cues_in_data()</code>).</p></li>
 </ul><!-- Details: --></div>
 <div class="section level4">
 <h4 id="details-1-8">Details<a class="anchor" aria-label="anchor" href="#details-1-8"></a></h4>
-<ul><li>Removed <code>anova</code> from <strong>stats</strong> imports.<br></li>
-<li>Replaced <code>expect_is()</code> by more precise <strong>testthat</strong> inheritance functions.</li>
-<li>Replaced <strong>crayon</strong> package by <strong>cli</strong> package.</li>
-<li>Revised documentation and vignettes.</li>
-<li>Fixed bugs and revised code to increase robustness.</li>
+<ul><li>Remove <code>anova</code> from <strong>stats</strong> imports.<br></li>
+<li>Replace <code>expect_is()</code> by more precise <strong>testthat</strong> inheritance functions.</li>
+<li>Replace <strong>crayon</strong> package by <strong>cli</strong> package.</li>
+<li>Revise documentation and vignettes.</li>
+<li>Fix minor bugs and revise code to increase robustness.</li>
 </ul><!-- Previous versions: --><hr></div>
 </div>
 </div>
@@ -230,30 +240,30 @@
 <p>Changes since last release:</p>
 <div class="section level4">
 <h4 id="major-changes-1-7">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-7"></a></h4>
-<ul><li><p>Added distinctions between FFTs that “decide” vs. “predict” by using corresponding labels in plots and verbal descriptions.</p></li>
+<ul><li><p>Add distinctions between FFTs that “decide” vs. “predict” by using corresponding labels in plots and verbal descriptions.</p></li>
 <li>
-<p>Improved plotting and printing FFTs (with <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> and <code><a href="../reference/print.FFTrees.html">print.FFTrees()</a></code>):</p>
-<ul><li>Added new plotting options (e.g., <code>what = 'all'</code> vs. <code>what = 'tree'</code> and <code>what = 'icontree'</code>).</li>
-<li>Added distinction in header of icon guide between FFTs that “decide” (for training data) vs. “predict” (for test data).</li>
-<li>Enabled applying a tree to new test data when providing a data frame as <code>data</code>.</li>
-<li>Enabled passing some graphical parameters (e.g., <code>col</code>, <code>font</code>, <code>adj</code>) to text of panel titles.</li>
+<p>Improve plotting and printing FFTs (with <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> and <code><a href="../reference/print.FFTrees.html">print.FFTrees()</a></code>):</p>
+<ul><li>Add new plotting options (e.g., <code>what = 'all'</code> vs. <code>what = 'tree'</code> and <code>what = 'icontree'</code>).</li>
+<li>Add distinction in header of icon guide between FFTs that “decide” (for training data) vs. “predict” (for test data).</li>
+<li>Enable applying a tree to new test data when providing a data frame as <code>data</code>.</li>
+<li>Enable passing some graphical parameters (e.g., <code>col</code>, <code>font</code>, <code>adj</code>) to text of panel titles.</li>
 <li>Return an invisible <code>FFTrees</code> object <code>x</code> (to allow re-assigning to global <code>x</code> when using new test data).</li>
 </ul></li>
 </ul><!-- Minor: --></div>
 <div class="section level4">
 <h4 id="minor-changes-1-7">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-7"></a></h4>
-<ul><li><p>Added <code>wacc</code> to measures computed for competing algorithms.</p></li>
+<ul><li><p>Add <code>wacc</code> to measures computed for competing algorithms.</p></li>
 <li>
 <p>Plotting with <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code>:</p>
-<ul><li>Adjusted space for title to width of <code>main</code> argument.</li>
-<li>Deprecated the <code>stats</code> argument.</li>
-<li>Moved utility functions to <code>helper_plot.R</code>.</li>
+<ul><li>Adjust space for title to width of <code>main</code> argument.</li>
+<li>Deprecate the <code>stats</code> argument.</li>
+<li>Move utility functions to <code>helper_plot.R</code>.</li>
 </ul></li>
 </ul><!-- Details: --></div>
 <div class="section level4">
 <h4 id="details-1-7">Details<a class="anchor" aria-label="anchor" href="#details-1-7"></a></h4>
-<ul><li>Revised documentation and vignettes.</li>
-<li>Renamed internal functions and variables.</li>
+<ul><li>Revise documentation and vignettes.</li>
+<li>Rename internal functions and variables.</li>
 </ul><!-- Previous: --></div>
 </div>
 <div class="section level3">
@@ -264,45 +274,45 @@
 <div class="section level4">
 <h4 id="major-changes-1-7-1">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-1-7-1"></a></h4>
 <!-- print.FFTrees(): -->
-<ul><li>Improved functionality of <code><a href="../reference/print.FFTrees.html">print.FFTrees()</a></code>:
-<ul><li>Added <code>data</code> argument to print an FFT’s training performance (by default) or prediction performance (when test data is available).</li>
-<li>Enabled setting <code>tree</code> to <code>"best.train"</code> or <code>"best.test"</code> (as when plotting FFTs).<br></li>
+<ul><li>Improve functionality of <code><a href="../reference/print.FFTrees.html">print.FFTrees()</a></code>:
+<ul><li>Add <code>data</code> argument to print an FFT’s training performance (by default) or prediction performance (when test data is available).</li>
+<li>Enable setting <code>tree</code> to <code>"best.train"</code> or <code>"best.test"</code> (as when plotting FFTs).<br></li>
 <li>Reporting <code>bacc</code> or <code>wacc</code> in <em>Accuracy</em> section (and <code>sens.w</code>, if deviating from the default of 0.50).</li>
-<li>Improved readability of 2x2 confusion table (by right-justifying digits).</li>
-<li>Moved cost information from <em>Accuracy</em> to <em>Speed, Frugality, and Cost</em> section.</li>
+<li>Improve readability of 2x2 confusion table (by right-justifying digits).</li>
+<li>Move cost information from <em>Accuracy</em> to <em>Speed, Frugality, and Cost</em> section.</li>
 </ul></li>
-</ul><!-- plot.FFTrees(): --><ul><li>Fixed bugs and improved functionality of <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code>:
-<ul><li>Improved plot for <code>what = 'ROC'</code> analogous to <code>what = 'cues'</code>.</li>
+</ul><!-- plot.FFTrees(): --><ul><li>Fix bugs and improve functionality of <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code>:
+<ul><li>Improve plot for <code>what = 'ROC'</code> analogous to <code>what = 'cues'</code>.</li>
 <li>Reporting <code>bacc</code> or <code>wacc</code> in <em>Accuracy</em> section (and <code>sens.w</code> value, if deviating from the default of 0.50).</li>
-<li>Fixed bug to re-enable setting <code>tree</code> to <code>"best.train"</code> or <code>"best.test"</code>.</li>
-<li>Fixed bug to show correct point labels in ROC curve panel.</li>
+<li>Fix bug to re-enable setting <code>tree</code> to <code>"best.train"</code> or <code>"best.test"</code>.</li>
+<li>Fix bug to show correct point labels in ROC curve panel.</li>
 </ul></li>
-</ul><!-- showcues(): --><ul><li>Fixed bugs and improved functionality of <code><a href="../reference/showcues.html">showcues()</a></code>:
+</ul><!-- showcues(): --><ul><li>Fix bugs and improve functionality of <code><a href="../reference/showcues.html">showcues()</a></code>:
 <ul><li>Using current goal of object <code>x</code> as cue ranking criterion (rather than always using <code>wacc</code>).</li>
 <li>Subtitle now shows <code>sens.w</code> value when <code>goal == 'wacc'</code>.</li>
 <li>Cue legend now accommodates 0 &lt; <code>top</code> &lt; 10.</li>
-<li>Removed redundant <code>data</code> argument (as <code>FFTrees</code> objects only contain cue training data).</li>
-<li>Added <code>alt.goal</code> argument (to allow ranking cue accuracies by alternative goals).</li>
-<li>Added <code>quiet</code> argument (to hide feedback messages).</li>
-<li>Added subtitle (to signal current cue accuracy ranking criterion).</li>
+<li>Remove redundant <code>data</code> argument (as <code>FFTrees</code> objects only contain cue training data).</li>
+<li>Add <code>alt.goal</code> argument (to allow ranking cue accuracies by alternative goals).</li>
+<li>Add <code>quiet</code> argument (to hide feedback messages).</li>
+<li>Add subtitle (to signal current cue accuracy ranking criterion).</li>
 </ul></li>
-</ul><!-- summary.FFTrees(): --><ul><li>Improved version of <code><a href="../reference/summary.FFTrees.html">summary.FFTrees()</a></code>:
+</ul><!-- summary.FFTrees(): --><ul><li>Improve version of <code><a href="../reference/summary.FFTrees.html">summary.FFTrees()</a></code>:
 <ul><li>Print tree performance summary and goal information (on the console).</li>
 <li>Return tree <code>definitions</code> and <code>stats</code> (as a list).</li>
 </ul></li>
-</ul><!-- fftrees_wordstofftrees(): --><ul><li>Fixed a bug that forced reversals of final exits in the final node when manually creating FFTs with <code>my.tree</code> or <code><a href="../reference/fftrees_wordstofftrees.html">fftrees_wordstofftrees()</a></code>.</li>
+</ul><!-- fftrees_wordstofftrees(): --><ul><li>Fix a bug that forced reversals of final exits in the final node when manually creating FFTs with <code>my.tree</code> or <code><a href="../reference/fftrees_wordstofftrees.html">fftrees_wordstofftrees()</a></code>.</li>
 </ul><!-- Minor: --></div>
 <div class="section level4">
 <h4 id="minor-changes-1-7-1">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-1-7-1"></a></h4>
-<ul><li>Changed tree statistics for test data from data frames to tibbles.</li>
-<li>Improved feedback on missing decision labels when creating FFTs from descriptions with <code>my.tree</code> or <code><a href="../reference/fftrees_wordstofftrees.html">fftrees_wordstofftrees()</a></code>.</li>
-<li>Deprecated the <code>store.data</code> argument of <code><a href="../reference/FFTrees.html">FFTrees()</a></code>.</li>
+<ul><li>Change tree statistics for test data from data frames to tibbles.</li>
+<li>Improve feedback on missing decision labels when creating FFTs from descriptions with <code>my.tree</code> or <code><a href="../reference/fftrees_wordstofftrees.html">fftrees_wordstofftrees()</a></code>.</li>
+<li>Deprecate the <code>store.data</code> argument of <code><a href="../reference/FFTrees.html">FFTrees()</a></code>.</li>
 </ul><!-- Details: --></div>
 <div class="section level4">
 <h4 id="details-1-7-1">Details<a class="anchor" aria-label="anchor" href="#details-1-7-1"></a></h4>
-<ul><li>Changed primary package maintainer to Hansjoerg Neth, but Nathaniel Phillips is still on board.</li>
-<li>Revised text, examples, and links in vignettes.</li>
-<li>Reduced clutter by recycling code and combining files.</li>
+<ul><li>Change primary package maintainer to Hansjoerg Neth, but Nathaniel Phillips is still on board.</li>
+<li>Revise text, examples, and links in vignettes.</li>
+<li>Reduce clutter by recycling code and combining files.</li>
 <li>Cleanup of code and documentation.</li>
 </ul><!-- Previous versions: --><hr></div>
 </div>
@@ -314,7 +324,7 @@
 <p>Changes since last release:</p>
 <div class="section level3">
 <h3 id="id_166-1-6">1.6.6<a class="anchor" aria-label="anchor" href="#id_166-1-6"></a></h3>
-<ul><li>Fixed bug causing <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> to not display plots properly.</li>
+<ul><li>Fix a bug causing <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> to not display plots properly.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="id_165-1-6">1.6.5<a class="anchor" aria-label="anchor" href="#id_165-1-6"></a></h3>
@@ -345,15 +355,15 @@
 <h2 class="pkg-version" data-toc-text="1.5" id="fftrees-15">FFTrees 1.5<a class="anchor" aria-label="anchor" href="#fftrees-15"></a></h2>
 <div class="section level3">
 <h3 id="id_157-1-5">1.5.7<a class="anchor" aria-label="anchor" href="#id_157-1-5"></a></h3>
-<ul><li>Officially deprecated the <code>"max"</code> and <code>"zigzag"</code> algorithms.</li>
+<ul><li>Officially deprecate the <code>"max"</code> and <code>"zigzag"</code> algorithms.</li>
 <li>Minor cleanup throughout.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="id_150-1-5">1.5.0<a class="anchor" aria-label="anchor" href="#id_150-1-5"></a></h3>
-<ul><li>Fixed warnings for CRAN submission.</li>
+<ul><li>Fix warnings for CRAN submission.</li>
 <li>
 <code>FFTrees</code> objects now have a nicer internal structure.</li>
-<li>Added tests throughout (finally).</li>
+<li>Add tests throughout (finally).</li>
 <li>Extensive code cleanup, which should speed things up.</li>
 <li>New print method includes an ASCII confusion matrix.</li>
 </ul><hr></div>
@@ -380,51 +390,48 @@
 </ul></div>
 <div class="section level3">
 <h3 id="id_134-1-3">1.3.4<a class="anchor" aria-label="anchor" href="#id_134-1-3"></a></h3>
-<ul><li><p>Added class probability predictions with <code>predict.FFTrees(type = "prob")</code>.</p></li>
-<li><p>Updated <code><a href="../reference/print.FFTrees.html">print.FFTrees()</a></code> to display FFT <a href="https://github.com/ndphillips/FFTrees/issues/1" class="external-link">#1</a> ‘in words’ (from the <code>inwords(x)</code> function).</p></li>
+<ul><li><p>Add class probability predictions with <code>predict.FFTrees(type = "prob")</code>.</p></li>
+<li><p>Update <code><a href="../reference/print.FFTrees.html">print.FFTrees()</a></code> to display FFT <a href="https://github.com/ndphillips/FFTrees/issues/1" class="external-link">#1</a> ‘in words’ (from the <code>inwords(x)</code> function).</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="id_133-1-3">1.3.3<a class="anchor" aria-label="anchor" href="#id_133-1-3"></a></h3>
-<ul><li><p>Added <code>show.X</code> arguments to <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> that allow you to selectively turn on or turn off elements when plotting an <code>FFTrees</code> object.</p></li>
-<li><p>Added <code>label.tree</code>, <code>label.performance</code> arguments to <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> that allow you to specify plot (sub) labels.</p></li>
-<li>
-<p>Bug fixes:</p>
-<ul><li>Issues when passing an existing <code>FFTrees</code> object to a new call to <code><a href="../reference/FFTrees.html">FFTrees()</a></code>.</li>
-</ul></li>
+<ul><li><p>Add <code>show.X</code> arguments to <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> that allow turning on or turning off elements when plotting an <code>FFTrees</code> object.</p></li>
+<li><p>Add <code>label.tree</code>, <code>label.performance</code> arguments to <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> that allow specifying plot (sub) labels.</p></li>
+<li><p>Fix a bug in passing an existing <code>FFTrees</code> object to a new call to <code><a href="../reference/FFTrees.html">FFTrees()</a></code>.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="id_130-1-3">1.3.0<a class="anchor" aria-label="anchor" href="#id_130-1-3"></a></h3>
 <ul><li><p>Many additional vignettes (e.g.; <em>Accuracy Statistics and Heart Disease Tutorial</em>) and updates to existing vignettes.</p></li>
-<li><p>Added <code>cost.outcomes</code> and <code>cost.cues</code> to allow the user to specify specify the cost of outcomes and cues. Also added a <code>cost</code> statistic throughout outputs.</p></li>
-<li><p>Added <code><a href="../reference/inwords.html">inwords()</a></code>, a function that converts an <code>FFTrees</code> object to words.</p></li>
-<li><p>Added <code>my.tree</code> argument to <code><a href="../reference/FFTrees.html">FFTrees()</a></code> that allows the user to specify an FFT verbally.<br>
+<li><p>Add <code>cost.outcomes</code> and <code>cost.cues</code> to allow specifying the cost of outcomes and cues. Also add a <code>cost</code> statistic throughout outputs.</p></li>
+<li><p>Add <code><a href="../reference/inwords.html">inwords()</a></code>, a function that converts an <code>FFTrees</code> object to words.</p></li>
+<li><p>Add <code>my.tree</code> argument to <code><a href="../reference/FFTrees.html">FFTrees()</a></code> that allows specifying an FFT verbally.<br>
 E.g., <code>my.tree = 'If age &gt; 30, predict True. If sex = {m}, predict False. Otherwise, predict True'</code>.</p></li>
-<li><p>Added positive predictive value <code>ppv</code>, negative predictive value <code>npv</code> and balanced predictive value <code>bpv</code>, as primary accuracy statistics throughout.</p></li>
-<li><p>Added support for two FFT construction algorithms from Martignon et al. (2008): <code>"zigzag"</code> and <code>"max"</code>. The algorithms are contained in the file <code>heuristic_algorithm.R</code> and can be implemented in <code><a href="../reference/FFTrees.html">FFTrees()</a></code> as arguments to <code>algorithm</code>.</p></li>
+<li><p>Add positive predictive value <code>ppv</code>, negative predictive value <code>npv</code> and balanced predictive value <code>bpv</code>, as primary accuracy statistics throughout.</p></li>
+<li><p>Add support for two FFT construction algorithms from Martignon et al. (2008): <code>"zigzag"</code> and <code>"max"</code>. The algorithms are contained in the file <code>heuristic_algorithm.R</code> and can be implemented in <code><a href="../reference/FFTrees.html">FFTrees()</a></code> as arguments to <code>algorithm</code>.</p></li>
 </ul><hr></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2" id="fftrees-12">FFTrees 1.2<a class="anchor" aria-label="anchor" href="#fftrees-12"></a></h2>
 <div class="section level3">
 <h3 id="id_123-1-2">1.2.3<a class="anchor" aria-label="anchor" href="#id_123-1-2"></a></h3>
-<ul><li><p>Added <code>sens.w</code> argument to allow differential weighting of sensitivities and specificities when selecting and applying trees.</p></li>
-<li><p>Fixed bug in calculating importance weightings from <code>FFForest()</code> outputs.</p></li>
+<ul><li><p>Add <code>sens.w</code> argument to allow differential weighting of sensitivities and specificities when selecting and applying trees.</p></li>
+<li><p>Fix bug in calculating importance weightings from <code>FFForest()</code> outputs.</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="id_120-1-2">1.2.0<a class="anchor" aria-label="anchor" href="#id_120-1-2"></a></h3>
-<ul><li><p>Changed wording of statistics throughout package: <code>hr</code> (<em>hit rate</em>) and <code>far</code> (<em>false alarm rate</em>) (based on the classification frequency values <code>hi</code> and <code>fa</code>), are now <code>sens</code> for <em>sensitivity</em> and <code>spec</code> for <em>specificity</em> (1 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math><code>far</code>), respectively.</p></li>
-<li><p>The <code>rank.method</code> argument is now deprecated. Use <code>algorithm</code> instead.</p></li>
-<li><p>Added a <code>stats</code> argument to <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code>. When <code>stats = FALSE</code>, only the tree will be plotted without reference to any statistical output.</p></li>
-<li><p>Grouped all competitive algorithm results (regression, cart, random forests, support vector machines) to the new <code>x.fft$comp</code> slot rather than a separate first level list for each algorithm. Also replaced separate algorithm wrappers with one general <code>comp_pred()</code> wrapper function.</p></li>
-<li><p>Added <code>FFForest()</code>, a function for creating forests of FFTs, and <code>plot.FFForest()</code>, for visualizing forests of FFTs. (This function is experimental and still in development.)</p></li>
-<li><p>Added random forests and support vector machines for comparison in <code><a href="../reference/FFTrees.html">FFTrees()</a></code> using the <strong>randomForest</strong> and <strong>e1071</strong> packages.</p></li>
-<li><p>Changed logistic regression algorithm from the default <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm()</a></code> version to <code>glmnet()</code> for a regularized version.</p></li>
+<ul><li><p>Change wording of statistics throughout package: <code>hr</code> (<em>hit rate</em>) and <code>far</code> (<em>false alarm rate</em>) (based on the classification frequency values <code>hi</code> and <code>fa</code>), are now <code>sens</code> for <em>sensitivity</em> and <code>spec</code> for <em>specificity</em> (1 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>−</mi><annotation encoding="application/x-tex">-</annotation></semantics></math><code>far</code>), respectively.</p></li>
+<li><p>Deprecate the <code>rank.method</code> argument: Use <code>algorithm</code> instead.</p></li>
+<li><p>Add a <code>stats</code> argument to <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code>. When <code>stats = FALSE</code>, only the tree will be plotted without reference to any statistical output.</p></li>
+<li><p>Group all competitive algorithm results (regression, cart, random forests, support vector machines) to the new <code>x.fft$comp</code> slot rather than a separate first level list for each algorithm. Also replaced separate algorithm wrappers with one general <code>comp_pred()</code> wrapper function.</p></li>
+<li><p>Add <code>FFForest()</code>, a function for creating forests of FFTs, and <code>plot.FFForest()</code>, for visualizing forests of FFTs. (This function is experimental and still in development.)</p></li>
+<li><p>Add random forests and support vector machines for comparison in <code><a href="../reference/FFTrees.html">FFTrees()</a></code> using the <strong>randomForest</strong> and <strong>e1071</strong> packages.</p></li>
+<li><p>Change logistic regression algorithm from the default <code><a href="https://rdrr.io/r/stats/glm.html" class="external-link">glm()</a></code> version to <code>glmnet()</code> for a regularized version.</p></li>
 <li><p><code><a href="../reference/predict.FFTrees.html">predict.FFTrees()</a></code> now returns a vector of predictions for a specific tree rather than creating an entirely new <code>FFTrees</code> object.</p></li>
-<li><p>You can now plot cue accuracies within the <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> function by including the <code>plot.FFTrees(what = 'cues')</code> argument. (This replaces the former <code><a href="../reference/showcues.html">showcues()</a></code> function.)</p></li>
-<li><p>Many cosmetic changes to <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> (e.g.; gray levels, more distinct classification balls). You can also control whether the results from competing algorithms are displayed or not with the <code>comp</code> argument.</p></li>
+<li><p>Enable plotting cue accuracies within <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> by a <code>what = 'cues'</code> argument. (This replaces the former <code><a href="../reference/showcues.html">showcues()</a></code> function.)</p></li>
+<li><p>Many cosmetic changes to <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> (e.g.; gray levels, more distinct classification balls). Enable displaying or hiding results from competing algorithms by a <code>comp</code> argument.</p></li>
 <li>
 <p>Bug-fixes:</p>
-<ul><li>Fixed a bug where levels with no classifications are not plotted correctly.</li>
+<ul><li>Fix a bug in plotting levels without classifications.</li>
 </ul></li>
 </ul><hr></div>
 </div>
@@ -435,15 +442,15 @@ E.g., <code>my.tree = 'If age &gt; 30, predict True. If sex = {m}, predict False
 <ul><li><p>Trees can now use the same cue multiple times within a tree. To do this, set <code>rank.method = "c"</code> and <code>repeat.cues = TRUE</code>.</p></li>
 <li>
 <p>Bug-fixes:</p>
-<ul><li>You can (and should!) now have a column of NAs for the criterion in test datasets to represent data where the criterion is unknown.</li>
+<ul><li>We now can (and should!) have a column of <code>NA</code> values for the criterion in test datasets to represent data where the criterion is unknown.</li>
 <li>
-<code><a href="../reference/FFTrees.html">FFTrees()</a></code> now supports a single predictor (e.g.; <code>formula = diagnosis ~ age</code>) which previously did not work.</li>
+<code><a href="../reference/FFTrees.html">FFTrees()</a></code> now supports a single predictor (e.g.; <code>formula = diagnosis ~ age</code>) which previously failed.</li>
 </ul></li>
 </ul></div>
 <div class="section level3">
 <h3 id="id_116-1-1">1.1.6<a class="anchor" aria-label="anchor" href="#id_116-1-1"></a></h3>
-<ul><li><p>Streamlined code to improve cohesion between functions. This may cause issues with <code>FFTrees</code> objects created with earlier versions of the package. They will need to be re-created.</p></li>
-<li><p>Updated, clearer <code><a href="../reference/print.FFTrees.html">print.FFTrees()</a></code> method to see important info about an <code>FFTrees</code> object in matrix format.</p></li>
+<ul><li><p>Streamline code to improve cohesion between functions. This may cause issues with <code>FFTrees</code> objects created with earlier versions of the package. They will need to be re-created.</p></li>
+<li><p>Add a clearer <code><a href="../reference/print.FFTrees.html">print.FFTrees()</a></code> method to see important info about an <code>FFTrees</code> object in matrix format.</p></li>
 <li><p>Training and testing statistics are now in separate objects (e.g., <code>data$train</code> vs. <code>data$test</code>) to avoid confusion.</p></li>
 <li>
 <p>Bug-fixes:</p>
@@ -462,12 +469,12 @@ E.g., <code>my.tree = 'If age &gt; 30, predict True. If sex = {m}, predict False
 <h3 id="id_114-1-1">1.1.4<a class="anchor" aria-label="anchor" href="#id_114-1-1"></a></h3>
 <ul><li>Bug-fixes:
 <ul><li>Plotting no longer fails when there is only one branch in the tree.</li>
-<li>Changed <code>which.tree</code> argument in <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> to <code>tree</code> to conform to blog posts.</li>
+<li>Change <code>which.tree</code> argument in <code><a href="../reference/plot.FFTrees.html">plot.FFTrees()</a></code> to <code>tree</code> to conform to blog posts.</li>
 <li>
 <code><a href="../reference/predict.FFTrees.html">predict.FFTrees()</a></code> now works better with <code>tibble</code> inputs.</li>
 </ul></li>
-<li>Changed the <code>fft</code> label to <code>FFTrees</code> throughout the package to avoid confusion with fast fourier transform. Thus, the main tree building function is now <code><a href="../reference/FFTrees.html">FFTrees()</a></code> and the new tree object class is <code>FFTrees</code>.</li>
-</ul><!-- footer: --><hr><p>[File <code>NEWS.md</code> last updated on 2026-12-01.]</p>
+<li>Change the <code>fft</code> label to <code>FFTrees</code> throughout the package to avoid confusion with fast fourier transform. Thus, the main tree building function is now <code><a href="../reference/FFTrees.html">FFTrees()</a></code> and the new tree object class is <code>FFTrees</code>.</li>
+</ul><!-- footer: --><hr><p>[File <code>NEWS.md</code> last updated on 2026-12-05.]</p>
 <!-- eof. -->
 </div>
 </div>
