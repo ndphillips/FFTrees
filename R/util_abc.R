@@ -102,20 +102,23 @@ fact_clean <- function(data.train,
   }
 
   # 3. model.can.predict: ----
-  model.can.predict <- isTRUE(all.equal(rowMeans(can.predict.mtx), 1))
 
-  if (identical(mean(model.can.predict), 1) == FALSE & show.warning == TRUE) {
+  # A test case is predictable iff ALL of its cue values are predictable
+  # (i.e., the whole row of can.predict.mtx equals 1):
+  model.can.predict <- (rowMeans(can.predict.mtx) == 1)  # logical vector (1 per test case)
 
-    warning(paste(sum(model.can.predict), " out of ",
-                  nrow(data.test), " cases (", round(sum(model.can.predict == 0) / length(model.can.predict), 2) * 100,
-                  "%) were removed from the test dataset.",
-                  sep = ""
-    ))
+  if (!all(model.can.predict) & isTRUE(show.warning)) {
+
+    n_removed <- sum(!model.can.predict)  # number of cases dropped
+
+    warning(paste0(n_removed, " out of ", nrow(data.test), " cases (",
+                   round(n_removed / nrow(data.test), 2) * 100,
+                   "%) were removed from the test dataset."))
   }
 
   # Output: ----
 
-  output <- data.test[model.can.predict, ]
+  output <- data.test[model.can.predict, , drop = FALSE]
 
   return(output)
 
