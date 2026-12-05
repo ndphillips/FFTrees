@@ -131,15 +131,22 @@ add_stats <- function(data, # df with frequency counts of classification outcome
 
 
   # Cost:
+  #
+  # COST SIGN CONVENTION (keep in sync with classtable()):
+  # 'cost_dec' and 'cost' are POSITIVE magnitudes (lower = better).
+  # This matches classtable(), fftrees_apply(), the tree stats in x$trees$stats,
+  # fftrees_ranktrees() (which ranks 'cost' ascending), and print.FFTrees().
+  # Cue selection in fftrees_cuerank() MINIMIZES 'cost' explicitly (for
+  # goal.threshold == "cost"), so NO sign flip is applied here.
 
   if (!is.null(cost.outcomes)){
 
-    # a. Outcome cost (using NEGATIVE values, so that maximizing value will minimize costs):
-    data$cost_dec <- -1 * ((hi * cost.outcomes$hi) + (fa * cost.outcomes$fa)
-                           + (mi * cost.outcomes$mi) + (cr * cost.outcomes$cr)) / data$n  # Why data$n, not N?
+    # a. Outcome (decision) cost, as a positive magnitude per case:
+    data$cost_dec <- ((hi * cost.outcomes$hi) + (fa * cost.outcomes$fa)
+                      + (mi * cost.outcomes$mi) + (cr * cost.outcomes$cr)) / data$n  # Why data$n, not N?
 
-    # b. Total cost:
-    data$cost <- data$cost_dec - cost.each  # Subtract constant cost.each (due to negative cost).
+    # b. Total cost = decision cost + (constant) cue cost:
+    data$cost <- data$cost_dec + cost.each  # Add cue cost (positive convention).
 
   } else { # no cost.outcomes:
 
@@ -616,6 +623,8 @@ classtable <- function(prediction_v = NULL,
     dprime = dprime,
     # auc = auc,
 
+    # COST SIGN CONVENTION: 'cost'/'cost_dec' are POSITIVE magnitudes (lower = better);
+    # see add_stats() and fftrees_cuerank(). Consumed positive by fftrees_ranktrees() and print.FFTrees().
     cost_dec = cost_dec,
     cost = cost
 
