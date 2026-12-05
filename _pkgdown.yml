@@ -1,15 +1,15 @@
-## _pkgdown.yml FFTrees | 2026 11 12
+## _pkgdown.yml FFTrees | 2026 12 05
 ## ---------------------------------
 
 url: https://www.nathanieldphillips.co/FFTrees/
 
 development:
-  mode: devel  # devel | release
+  mode: devel # devel | release
 
 template:
   bootstrap: 5
-  # bootswatch: lumen   # release: lumen > litera
-  bootswatch: spacelab  # devel: spacelab > simplex
+  # bootswatch: spacelab  # release: spacelab > simplex
+  bootswatch: lumen # devel:  lumen > litera
 
 toc:
   depth: 3
@@ -34,4 +34,3 @@ figures:
 
 
 ## eof. ----------
-
