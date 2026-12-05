@@ -389,18 +389,33 @@ fftrees_cuerank <- function(x = NULL,
 
         # B. Identify the best threshold (based on goal.threshold): ----
 
-        # Get thresholds that maximize current goal.threshold:
-        best_result_index <- which(cue_i_stats[goal.threshold] == max(cue_i_stats[goal.threshold], na.rm = TRUE))
-        # Note that cost_dec and cost are NEGATIVE in cue_i_stats (so that goal.threshold == "cost" is MINimized)!
+        # COST SIGN CONVENTION: All costs (cost, cost_cue, cost_dec) are POSITIVE magnitudes here (as
+        #  returned by add_stats() in the threshold grids), so 'cost' is  MINimized,
+        #  whereas accuracy-type goals (acc/bacc/wacc/dprime/my.goal) are MAXimized.
+
+        if (goal.threshold == "cost") { # minimize cost:
+
+          best_result_index <- which(cue_i_stats[goal.threshold] == min(cue_i_stats[goal.threshold], na.rm = TRUE))
+
+        } else { # maximize accuracy-type goal:
+
+          best_result_index <- which(cue_i_stats[goal.threshold] == max(cue_i_stats[goal.threshold], na.rm = TRUE))
+
+        }
 
         # Handle 2 special cases:
         if (length(best_result_index) > 1) { # 1. multiple best indices:
+
           best_result_index <- best_result_index[1]  # take the 1st   ToDo: Is this the best way? Randomize?
+
         }
 
         if (is.na(best_result_index)) { # 2. NO best index:
+
           best_result_index <- 1  # use 1st   ToDo: Is this the best way? Randomize?
+
           warning(paste0("For cue ", cue_i_name, ", best_result_index was NA. Used 1st threshold..."))
+
         }
 
         cue_i_best <- cue_i_stats[best_result_index, ]  # get corresponding row of cue_i_stats
@@ -415,6 +430,7 @@ fftrees_cuerank <- function(x = NULL,
 
         # Compute stats for best factor cue:
         cue_i_best <- fftrees_threshold_factor_grid(
+          #
           thresholds = NULL,
           cue_v = NULL,
           criterion_v = NULL,
@@ -441,11 +457,15 @@ fftrees_cuerank <- function(x = NULL,
 
     # Sort into cuerank_df:
     if (cue_i == 1) {
+
       cuerank_df <- cue_i_best
+
     }
 
     if (cue_i > 1) {
+
       cuerank_df <- rbind(cuerank_df, cue_i_best)
+
     }
 
   } # for (cue_i).

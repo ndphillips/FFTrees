@@ -111,13 +111,6 @@ summary.FFTrees <- function(object,
   # Specific information (based on goals):
   cur_goals <- c(object$params$goal, object$params$goal.chase, object$params$goal.threshold)
 
-  if ("wacc" %in% cur_goals){ # add sens.w value to params_num:
-
-    params_num <- paste0(params_num,
-                         ", sens.w = ", object$params$sens.w)
-
-  }
-
   # General user feedback (in all settings): ----
   cat("- Parameters: ",
       params_algo, ", ", # "              ",

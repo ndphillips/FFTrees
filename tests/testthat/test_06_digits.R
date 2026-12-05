@@ -1,7 +1,15 @@
+# 06: Digits
+# 2026 12 05
+# ----------
+
 context("Rounding numeric cue thresholds by 'digits'")
 
-# Verify that 'digits' enables rounding of cue threshold values
-# (and older 'rounding' argument is deprecated):
+
+# Goal: Verify that 'digits' enables rounding of cue threshold values
+# (and that the older 'rounding' argument is deprecated).
+
+
+# - Rounding thresholds via 'digits': ----------
 
 
 test_that("digits is stored as x$params$digits (default = 2)", {
@@ -77,4 +85,6 @@ test_that("deprecated 'rounding' argument warns and maps to 'digits'", {
 
 })
 
+
+# ----------
 # eof.

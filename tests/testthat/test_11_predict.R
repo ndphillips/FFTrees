@@ -1,4 +1,14 @@
+# 11: Predict
+# 2026 12 05
+# ----------
+
 context("Predict FFT results for new data")
+
+
+# Goal: Verify predict.FFTrees() for new data.
+
+
+# - Predicting for new data: ----------
 
 
 test_that("Can use predict.FFTrees() for an FFTrees object", {
@@ -35,4 +45,5 @@ test_that("Can use predict.FFTrees() for an FFTrees object", {
 })
 
 
+# ----------
 # eof.

@@ -1,6 +1,15 @@
+# 05: NA data
+# 2026 12 05
+# ----------
+
 context("Handle NA data")
 
-# Create FFTs when data has NA values in different types of predictors:
+
+# Goal: Verify that FFTs handle NA values in different types of predictors.
+
+
+# - Handling NA values in data: ----------
+
 
 test_that("FFTrees works with NA values in categorical predictors", {
 
@@ -18,7 +27,6 @@ test_that("FFTrees works with NA values in categorical predictors", {
   testthat::expect_is(fft_NA_1, "FFTrees")
 
 })
-
 
 
 test_that("FFTrees works with NA values in 2 numeric predictors", {
@@ -39,4 +47,5 @@ test_that("FFTrees works with NA values in 2 numeric predictors", {
 })
 
 
+# ----------
 # eof.

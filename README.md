@@ -3,7 +3,7 @@
 
 <!-- Title, version and logo: -->
 
-# FFTrees 2.1.0.9004 <img src = "man/figures/logo.png" align = "right" alt = "FFTrees" width = "160" />
+# FFTrees 2.1.0.9005 <img src = "man/figures/logo.png" align = "right" alt = "FFTrees" width = "160" />
 
 <!-- Devel badges start: -->
 
@@ -362,6 +362,6 @@ for the full list). Examples include:
 
 ------------------------------------------------------------------------
 
-\[File `README.Rmd` last updated on 2026-12-01.\]
+\[File `README.Rmd` last updated on 2026-12-05.\]
 
 <!-- eof. -->
