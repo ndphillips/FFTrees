@@ -1,4 +1,14 @@
+# 03: Level stats
+# 2026 12 05
+# ----------
+
 context("Verify level summary statistics")
+
+
+# Goal: Verify that tree level summary statistics are computed correctly.
+
+
+# - Level summary statistics: ----------
 
 
 test_that("Train summary statistics are correct", {
@@ -35,4 +45,5 @@ test_that("Train summary statistics are correct", {
 })
 
 
+# ----------
 # eof.

@@ -1,6 +1,15 @@
+# 10: Tree definitions
+# 2026 12 05
+# ----------
+
 context("Get, edit, and use 'tree.definitions'")
 
-# Create new FFTs from edited tree.definitions:
+
+# Goal: Verify getting, editing, and using 'tree.definitions'.
+
+
+# - Editing and re-using tree definitions: ----------
+
 
 test_that("Can get, edit, collect, and create FFTs from tree.definitions", {
 
@@ -125,4 +134,5 @@ test_that("Can get, edit, collect, and create FFTs from tree.definitions", {
 })
 
 
+# ----------
 # eof.

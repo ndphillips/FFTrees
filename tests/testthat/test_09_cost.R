@@ -1,4 +1,14 @@
+# 09: Costs
+# 2026 12 05
+# ----------
+
 context("Verify costs work")
+
+
+# Goal: Verify that cue and outcome costs affect FFT creation as expected.
+
+
+# - Cost-sensitive FFT creation: ----------
 
 
 test_that("Using goal = 'cost' kills a high cost cue", {
@@ -26,7 +36,6 @@ test_that("Using goal = 'cost' kills a high cost cue", {
   )
 
 })
-
 
 
 test_that("Changing costs without changing goal does NOT affect FFT creation", {
@@ -57,7 +66,6 @@ test_that("Changing costs without changing goal does NOT affect FFT creation", {
 })
 
 
-
 test_that("Changing costs and goal = 'cost' DOES affect FFT creation", {
 
   # Create FFTs with outcome costs and goal 'cost':
@@ -85,5 +93,5 @@ test_that("Changing costs and goal = 'cost' DOES affect FFT creation", {
 })
 
 
-
+# ----------
 # eof.

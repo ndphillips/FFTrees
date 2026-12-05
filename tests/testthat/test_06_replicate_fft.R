@@ -1,4 +1,15 @@
+# 06: Replicate FFTs
+# 2026 12 05
+# ----------
+
 context("Replicate published FFTs (Phillips et al., 2017)")
+
+
+# Goal: Replicate the published heart disease FFTs of Phillips et al. (2017).
+
+
+# - Replicating published FFTs: ----------
+
 
 test_that("Can replicate the heartdisease FFTs of Phillips et al. (2017)", {
 
@@ -36,4 +47,5 @@ test_that("Can replicate the heartdisease FFTs of Phillips et al. (2017)", {
 })
 
 
+# ----------
 # eof.

@@ -1,4 +1,15 @@
+# 04: Plot all
+# 2026 12 05
+# ----------
+
 context("Verify graphics: Plot all")
+
+
+# Goal: Verify that plotting a tree does not alter graphics parameters.
+
+
+# - Plotting trees: ----------
+
 
 test_that("Graphics parameters are not changed by plotting", {
 
@@ -24,4 +35,6 @@ test_that("Graphics parameters are not changed by plotting", {
 
 })
 
+
+# ----------
 # eof.

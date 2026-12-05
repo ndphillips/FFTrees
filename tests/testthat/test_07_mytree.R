@@ -1,4 +1,14 @@
+# 07: my.tree
+# 2026 12 05
+# ----------
+
 context("Create FFTs from verbal descriptions with 'my.tree'")
+
+
+# Goal: Verify creating FFTs from verbal descriptions via 'my.tree'.
+
+
+# - Building FFTs from 'my.tree': ----------
 
 
 test_that("Can build tree based on best auto-generated tree in words (v1)", {
@@ -23,7 +33,6 @@ test_that("Can build tree based on best auto-generated tree in words (v1)", {
   expect_s3_class(object = x, class = "FFTrees")
 
 })
-
 
 
 test_that("Can build tree (with last exit FALSE), based on custom tree in words (v2)", {
@@ -65,7 +74,6 @@ test_that("Can build tree (with last exit FALSE), based on custom tree in words 
 })
 
 
-
 test_that("Can build tree (with all exits FALSE) based on custom tree in words (v3)", {
 
   my_tree_2 <- "If thal = {fd}, decide False.
@@ -101,7 +109,6 @@ test_that("Can build tree (with all exits FALSE) based on custom tree in words (
   )
 
 })
-
 
 
 test_that("A custom tree in my.tree is built successfully (v4)", {
@@ -143,4 +150,5 @@ test_that("A custom tree in my.tree is built successfully (v4)", {
 })
 
 
+# ----------
 # eof.

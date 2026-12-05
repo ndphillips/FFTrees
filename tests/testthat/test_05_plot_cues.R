@@ -1,4 +1,14 @@
+# 05: Plot cues
+# 2026 12 05
+# ----------
+
 context("Verify graphics: Plot cues")
+
+
+# Goal: Verify that plotting cues via showcues() works.
+
+
+# - Plotting cues: ----------
 
 
 test_that("Plotting cues by showcues() works", {
@@ -19,4 +29,5 @@ test_that("Plotting cues by showcues() works", {
 })
 
 
+# ----------
 # eof.

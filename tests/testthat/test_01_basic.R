@@ -1,4 +1,15 @@
+# 01: Basics
+# 2026 12 05
+# ----------
+
 context("Create basic FFTrees objects")
+
+
+# Goal: Verify that we can create FFTrees objects from data.
+
+
+# - Creating FFTrees object: ----------
+
 
 test_that("Can create an FFTrees object", {
 
@@ -22,4 +33,5 @@ test_that("Can create an FFTrees object with only one cue", {
 
 })
 
+# ----------
 # eof.

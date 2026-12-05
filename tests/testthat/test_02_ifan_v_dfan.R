@@ -1,4 +1,14 @@
+# 02: ifan vs. dfan
+# 2026 12 05
+# ----------
+
 context("Check tree algorithms: ifan vs dfan")
+
+
+# Goal: Verify the 'ifan' and 'dfan' tree construction algorithms.
+
+
+# - Algorithms (ifan vs. dfan): ----------
 
 
 test_that("Can create an FFTrees object with 'dfan' algorithm", {
@@ -11,7 +21,6 @@ test_that("Can create an FFTrees object with 'dfan' algorithm", {
   expect_s3_class(object = hd_dfan, class = "FFTrees")
 
 })
-
 
 
 test_that("Different results by 'ifan' vs. 'dfan' algorithms", {
@@ -38,4 +47,5 @@ test_that("Different results by 'ifan' vs. 'dfan' algorithms", {
 })
 
 
+# ----------
 # eof.
