@@ -47,9 +47,15 @@ fftrees_ranktrees <- function(x,
   # 1. Rank trees by current goal: ----
 
   if (x$params$goal == "cost") {  # rank by cost:
+
+    # COST SIGN CONVENTION: Values of costs ('cost') are POSITIVE magnitudes (lower = better), so rank it ascending:
+
     tree_rank <- rank(tree_stats$cost, ties.method = "first")
+
   } else { # rank by current goal:
+
     tree_rank <- rank(-tree_stats[[x$params$goal]], ties.method = "first")
+
   }
 
 
@@ -126,6 +132,7 @@ fftrees_ranktrees <- function(x,
   # Output: ----
 
   return(x)
+
 
 } # fftrees_ranktrees().
 

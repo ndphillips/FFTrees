@@ -547,6 +547,8 @@ fftrees_apply <- function(x,
       decisions_df$levelout[classify_now] <- level_i
       decisions_df$cost_cue[classify_now] <- cost_cue_level_cum[level_i]
 
+      # COST SIGN CONVENTION: All costs (cost, cost_cue, cost_dec) are POSITIVE magnitudes (lower = better),
+      # taken directly from x$params$cost.outcomes (see classtable() / add_stats()).
       decisions_df$cost_dec[decisions_df$criterion == TRUE  & decisions_df$decision == TRUE]  <- x$params$cost.outcomes$hi
       decisions_df$cost_dec[decisions_df$criterion == FALSE & decisions_df$decision == TRUE]  <- x$params$cost.outcomes$fa
       decisions_df$cost_dec[decisions_df$criterion == TRUE  & decisions_df$decision == FALSE] <- x$params$cost.outcomes$mi
