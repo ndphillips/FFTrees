@@ -11,7 +11,7 @@ Changes since last release:
 ## Major changes
 
 - Restore the rounding of numeric cue threshold values (from earlier versions) via a consistent `digits` parameter: 
-    - `FFTrees()` gained a `digits` argument (Default: `digits = 2`) whose value is stored as `x$params$digits` 
+    - `FFTrees()` gains a `digits` argument (Default: `digits = 2`) whose value is stored as `x$params$digits` 
     and passed along with the `FFTrees` object `x`. 
     - `fftrees_cuerank()` and `fftrees_ffttowords()` now use `x$params$digits` (by default) to round numeric cue thresholds. 
 
@@ -23,6 +23,9 @@ Changes since last release:
 - Deprecate the `rounding` argument (in `FFTrees()` and `fftrees_cuerank()`) in favor of the consistent `digits` argument. 
 When `rounding` is still provided, its value is used as `digits` (with a deprecation warning). 
 
+- Unify the internal cost sign convention: `add_stats()` now reports `cost`/`cost_dec` as positive magnitudes (consistent with `classtable()`), and cue/tree selection (`fftrees_cuerank()` and `fftrees_grow_fan()`) now explicitly minimizes `cost` 
+(i.e., maximizes cost efficiency); FFTs selected are unchanged. 
+
 
 <!-- Details: --> 
 
@@ -31,15 +34,17 @@ When `rounding` is still provided, its value is used as `digits` (with a depreca
 <!-- Bug fixes: --> 
 
 Fix minor bugs:
-    - Remove dead code block from `summary.FFTrees`; 
-    - etc. 
+
+- Fix a bug in `fact_clean()`, which compared a per-row vector to a scalar (via `all.equal()`) and thus removed _all_ test cases whenever the test set had more than one row; it now drops only cases with factor values that were not seen in the training data; 
+- Remove a dead code block in `summary.FFTrees()` that referenced an undefined `params_num` variable and raised an error when summarizing `FFTrees` objects with a weighted-accuracy goal (e.g., `sens.w != .50`, or `goal = "wacc"`). 
 
 
 <!-- Package maintenance: --> 
 
-Maintenance:
-    - Improve test suite to boost code coverage beyond XX%; 
-    - Update documentation and examples. 
+Maintenance:  
+
+- Improve the test suite, boosting code coverage beyond 85%; 
+- Update documentation and examples. 
 
 
 
@@ -80,6 +85,10 @@ Decision costs:
 
 
 ## Details
+
+<!-- Package maintenance: --> 
+
+Maintenance: 
 
 - Fix a bug for missing plot title;  
 - Add `@aliases FFTrees-package` to documentation of main `FFTrees()` function; 
