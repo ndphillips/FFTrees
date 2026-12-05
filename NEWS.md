@@ -38,7 +38,7 @@ Fix minor bugs:
 <!-- Package maintenance: --> 
 
 Maintenance:
-    - Improve tests to boost code coverage beyond XX%; 
+    - Improve test suite to boost code coverage beyond XX%; 
     - Update documentation and examples. 
 
 
