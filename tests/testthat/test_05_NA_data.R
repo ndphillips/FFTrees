@@ -47,5 +47,67 @@ test_that("FFTrees works with NA values in 2 numeric predictors", {
 })
 
 
+# - Data cleaning with user feedback: ----------
+
+
+test_that("handle_NA_data() reports NA values by role and type", {
+
+  df <- data.frame(s = c("a", NA, "b"),
+                   f = factor(c("x", "y", NA)),
+                   l = c(TRUE, NA, FALSE),
+                   n = c(NA, 2, 3),
+                   crit = c(TRUE, FALSE, TRUE))
+
+  msg <- testthat::capture_messages(
+    res <- handle_NA_data(df, criterion_name = "crit", mydata = "train", quiet = list(mis = FALSE))
+  )
+  msg <- paste(msg, collapse = " ")
+
+  testthat::expect_match(msg, "type character")
+  testthat::expect_match(msg, "type factor")
+  testthat::expect_match(msg, "type logical")
+  testthat::expect_match(msg, "type numeric")
+
+  # NA values become a factor level in categorical predictors, but remain in numeric ones:
+  testthat::expect_true(anyNA(levels(res$s)))
+  testthat::expect_true(anyNA(levels(res$f)))
+  testthat::expect_true(anyNA(levels(res$l)))
+  testthat::expect_true(is.na(res$n[1]))
+
+})
+
+
+test_that("handle_NA_data() reports NA values in the criterion", {
+
+  df <- data.frame(n = 1:3, crit = c(TRUE, NA, FALSE))
+
+  # Note: capture.output() hides the printed criterion values.
+  utils::capture.output(
+    msg <- testthat::capture_messages(
+      res <- handle_NA_data(df, criterion_name = "crit", mydata = "train", quiet = list(mis = FALSE))
+    )
+  )
+
+  testthat::expect_match(paste(msg, collapse = " "), "criterion")
+  testthat::expect_equal(nrow(res), 3L)  # cases are kept by default
+
+})
+
+
+test_that("clean_data() converts a character criterion to logical", {
+
+  df <- data.frame(x = 1:4, crit = c("no", "yes", "no", "yes"))
+
+  testthat::expect_message(
+    res <- clean_data(df, criterion_name = "crit", formula = crit ~ .,
+                      mydata = "train", quiet = list(mis = FALSE)),
+    "Converted criterion to logical"
+  )
+
+  testthat::expect_equal(res$crit, c(FALSE, TRUE, FALSE, TRUE))  # 2nd value is TRUE
+
+})
+
+
 # ----------
 # eof.

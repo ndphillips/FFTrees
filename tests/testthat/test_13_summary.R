@@ -10,20 +10,11 @@ context("Summarize FFTs via summary.FFTrees()")
 
 # - Create FFTrees objects (for testing): ----------
 
-x_train <- FFTrees(diagnosis ~ .,
-                   data = heartdisease,
-                   quiet = TRUE)
+x_train <- fit_hd
 
-x_tt <- FFTrees(diagnosis ~ .,
-                data = heart.train,
-                data.test = heart.test,
-                quiet = TRUE)
+x_tt <- fit_tt
 
-x_cost <- FFTrees(diagnosis ~ .,
-                  data = heartdisease,
-                  cost.outcomes = list(hi = 0, fa = 2, mi = 4, cr = 0),
-                  goal = "cost",
-                  quiet = TRUE)
+x_cost <- fit_cost
 
 x_wacc <- FFTrees(diagnosis ~ .,
                   data = heartdisease,

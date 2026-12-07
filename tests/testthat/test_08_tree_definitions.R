@@ -137,7 +137,7 @@ test_that("Can get, edit, collect, and create FFTs from tree.definitions", {
 
 # - Objects for node-level tests: ----------
 
-x_hd    <- FFTrees(diagnosis ~ ., data = heartdisease, quiet = TRUE)
+x_hd    <- fit_hd
 defs_hd <- get_fft_df(x_hd)
 fft_hd  <- read_fft_df(defs_hd, tree = 1)  # 1 tree (as tidy df, 1 row per node)
 
@@ -296,8 +296,8 @@ test_that("node-editing and enumerating functions run with user feedback (quiet 
 
 test_that("FFTrees() sorts non-sequential tree IDs in tree.definitions", {
 
-  x    <- FFTrees(diagnosis ~ ., data = heartdisease, quiet = TRUE)
-  defs <- get_fft_df(x)
+  x    <- x_hd
+  defs <- defs_hd
 
   d2 <- defs[defs$tree %in% 1:2, ]
   d2$tree <- c(5, 9)  # non-sequential tree IDs (should be sorted to 1:2)
@@ -313,14 +313,195 @@ test_that("FFTrees() sorts non-sequential tree IDs in tree.definitions", {
 
 test_that("add_nodes() can add a categorical (class 'c') node", {
 
-  x   <- FFTrees(diagnosis ~ ., data = heartdisease, quiet = TRUE)
-  fft <- read_fft_df(get_fft_df(x), tree = 1)
+  fft <- fft_hd
 
   a <- add_nodes(fft, nodes = nrow(fft) + 1L, class = "c", cue = "sex",
                  direction = "=", threshold = "1", exit = .5, quiet = TRUE)
 
   testthat::expect_true(verify_fft_as_df(a))
   testthat::expect_equal(nrow(a), nrow(fft) + 1L)
+
+})
+
+
+# - Defining trees from tree.definitions or an object: ----------
+
+
+test_that("FFTrees() reports sorting tree IDs and using 'tree.definitions'", {
+
+  d2 <- defs_hd[1:2, ]
+  d2$tree <- c(5, 9)
+
+  msg <- testthat::capture_messages(utils::capture.output(
+    y <- FFTrees(object = x_hd, tree.definitions = d2, quiet = FALSE)
+  ))
+  msg <- paste(msg, collapse = " ")
+
+  testthat::expect_match(msg, "Sorted tree IDs")
+  testthat::expect_match(msg, "from 'tree.definitions'")
+  testthat::expect_equal(y$trees$definitions$tree, 1:2)
+
+})
+
+
+test_that("FFTrees() can re-use the tree definitions of an 'object'", {
+
+  msg <- testthat::capture_messages(utils::capture.output(
+    y <- FFTrees(object = x_hd, quiet = FALSE)
+  ))
+
+  testthat::expect_match(paste(msg, collapse = " "), "from 'object'")
+  testthat::expect_equal(y$trees$definitions, x_hd$trees$definitions)
+
+})
+
+
+test_that("fftrees_define() reports a single FFT and rejects unknown algorithms", {
+
+  testthat::expect_message(
+    utils::capture.output(
+      FFTrees(object = x_hd, tree.definitions = defs_hd[1, ], quiet = FALSE)),
+    "Defined 1 FFT"
+  )
+
+  x <- x_hd
+  x$params$algorithm <- "bogus"
+
+  testthat::expect_error(fftrees_define(x), "don't know how to define")
+
+})
+
+
+# - Reading and adding tree definitions (edge cases): ----------
+
+
+test_that("read_fft_df() errors on missing trees and inconsistent definitions", {
+
+  testthat::expect_error(read_fft_df(defs_hd, tree = 99), "No FFT #99")
+
+  bad <- defs_hd[1, ]
+  bad$nodes <- bad$nodes + 1L
+
+  testthat::expect_error(read_fft_df(bad, tree = bad$tree), "differ from n_nodes")
+
+})
+
+
+test_that("add_fft_df() accepts a tidy FFT and rejects invalid input", {
+
+  utils::capture.output(
+    res <- suppressMessages(add_fft_df(fft_hd, defs_hd, quiet = FALSE))
+  )
+
+  testthat::expect_equal(nrow(res), nrow(defs_hd) + 1L)
+  testthat::expect_error(suppressMessages(add_fft_df(data.frame(a = 1))), "valid FFT")
+
+})
+
+
+# - Node-editing edge cases: ----------
+
+
+test_that("node functions leave an FFT unchanged when no nodes are given", {
+
+  testthat::expect_output(res_add  <- add_nodes(fft_hd,  quiet = FALSE), "unchanged")
+  testthat::expect_output(res_drop <- drop_nodes(fft_hd, quiet = FALSE), "unchanged")
+  testthat::expect_output(res_edit <- edit_nodes(fft_hd, quiet = FALSE), "unchanged")
+  testthat::expect_output(res_flip <- flip_exits(fft_hd, quiet = FALSE), "unchanged")
+
+  testthat::expect_equal(res_add,  fft_hd)
+  testthat::expect_equal(res_drop, fft_hd)
+  testthat::expect_equal(res_edit, fft_hd)
+  testthat::expect_equal(res_flip, fft_hd)
+
+  testthat::expect_equal(reorder_nodes(fft_hd, order = NA_integer_, quiet = TRUE)$cue, fft_hd$cue)
+
+})
+
+
+test_that("add_nodes() handles duplicated and too large node positions", {
+
+  # Duplicated node positions: only the last one is used:
+  testthat::expect_output(
+    res <- add_nodes(fft_hd, nodes = c(1, 1), class = c("n", "n"), cue = c("age", "chol"),
+                     direction = c(">", ">"), threshold = c("50", "200"), exit = c(1, 0), quiet = FALSE),
+    "duplicated nodes"
+  )
+  testthat::expect_equal(nrow(res), nrow(fft_hd) + 1L)
+  testthat::expect_equal(res$cue[1], "chol")
+
+  # A position beyond the end is moved to the end:
+  testthat::expect_output(
+    res <- add_nodes(fft_hd, nodes = 99, class = "n", cue = "age",
+                     direction = ">", threshold = "50", exit = .5, quiet = FALSE),
+    "Adjusted values"
+  )
+  testthat::expect_equal(res$cue[nrow(res)], "age")
+
+  testthat::expect_error(
+    add_nodes(fft_hd, nodes = c(1, 2), class = "n", cue = "age",
+              direction = ">", threshold = "50", exit = 1, quiet = TRUE),
+    "same length"
+  )
+
+})
+
+
+test_that("drop_nodes() notifies about missing, duplicated, and new final nodes", {
+
+  testthat::expect_output(drop_nodes(fft_hd, nodes = c(1, 99), quiet = FALSE), "do not occur")
+  testthat::expect_output(drop_nodes(fft_hd, nodes = c(1, 1),  quiet = FALSE), "dropped only once: 1")
+  testthat::expect_output(drop_nodes(fft_hd, nodes = 3,        quiet = FALSE), "New final node")
+
+})
+
+
+test_that("select_nodes() ignores missing and duplicated nodes", {
+
+  testthat::expect_output(res <- select_nodes(fft_hd, nodes = c(1, 99), quiet = FALSE), "do not occur")
+  testthat::expect_equal(res$cue, fft_hd$cue[1])
+
+  testthat::expect_output(res <- select_nodes(fft_hd, nodes = c(1, 1), quiet = FALSE), "selected only once")
+  testthat::expect_equal(res$cue, fft_hd$cue[1])
+
+  testthat::expect_error(select_nodes(fft_hd, nodes = 99, quiet = TRUE), "Nothing left")
+
+})
+
+
+test_that("edit_nodes() changes classes and cues, and ignores missing nodes", {
+
+  res <- edit_nodes(fft_hd, nodes = 1, class = "N", cue = "age", quiet = TRUE)
+
+  testthat::expect_equal(res$class[1], "n")
+  testthat::expect_equal(res$cue[1], "age")
+
+  testthat::expect_output(edit_nodes(fft_hd, nodes = c(1, 99), exit = c(1, 1), quiet = FALSE), "do not occur")
+
+  # The final node only accepts the final exit type:
+  testthat::expect_equal(edit_nodes(fft_hd, nodes = nrow(fft_hd), exit = .5, quiet = TRUE)$exit, fft_hd$exit)
+
+})
+
+
+test_that("edit_nodes() rejects invalid values", {
+
+  testthat::expect_error(edit_nodes(fft_hd, nodes = c(1, 2), exit = 1,      quiet = TRUE), "same length")
+  testthat::expect_error(edit_nodes(fft_hd, nodes = 1, class = "zz",        quiet = TRUE), "class of node")
+  testthat::expect_error(suppressMessages(edit_nodes(fft_hd, nodes = 1, direction = "zz", quiet = TRUE)), "direction")
+  testthat::expect_error(edit_nodes(fft_hd, nodes = 1, exit = .5,           quiet = TRUE), "non-final node")
+  testthat::expect_error(edit_nodes(fft_hd, nodes = nrow(fft_hd), exit = 1, quiet = TRUE), "final node")
+
+})
+
+
+test_that("flip_exits() ignores missing nodes and the final node", {
+
+  testthat::expect_output(res <- flip_exits(fft_hd, nodes = c(1, 99), quiet = FALSE), "do not occur")
+  testthat::expect_false(res$exit[1] == fft_hd$exit[1])
+
+  testthat::expect_output(res <- flip_exits(fft_hd, nodes = nrow(fft_hd), quiet = FALSE), "Cannot flip")
+  testthat::expect_equal(res$exit, fft_hd$exit)
 
 })
 

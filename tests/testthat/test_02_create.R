@@ -13,10 +13,7 @@ context("Create basic FFTrees objects")
 
 test_that("Can create an FFTrees object", {
 
-  object <- FFTrees(diagnosis ~ .,
-                    data = heartdisease,
-                    quiet = TRUE
-  )
+  object <- fit_hd
 
   expect_s3_class(object = object, class = "FFTrees")
 

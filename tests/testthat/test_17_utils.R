@@ -11,9 +11,7 @@ context("Verify utility and helper functions")
 
 # - Create objects (for testing): ----------
 
-x_train <- FFTrees(diagnosis ~ .,
-                   data = heartdisease,
-                   quiet = TRUE)
+x_train <- fit_hd
 
 
 # - enable_wacc(): ----------

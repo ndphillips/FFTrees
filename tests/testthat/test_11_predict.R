@@ -14,13 +14,9 @@ context("Predict FFT results for new data")
 test_that("Can use predict.FFTrees() for an FFTrees object", {
 
   # Create FFTrees object x:
-  data_train <- heart.train
-  data_test  <- heart.test
+  data_test <- heart.test
 
-  x <- FFTrees(diagnosis ~ .,
-    data = data_train,
-    quiet = TRUE
-  )
+  x <- fit_tt
 
   # Predictions for data_test:
   class_test_pred <- predict(x, newdata = data_test)

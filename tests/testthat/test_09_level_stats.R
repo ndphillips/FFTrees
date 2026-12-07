@@ -14,11 +14,7 @@ context("Verify level summary statistics")
 test_that("Train summary statistics are correct", {
 
   # Create an FFTrees object:
-  x <- FFTrees(diagnosis ~ .,
-    data = heart.train,
-    data.test = heart.test,
-    quiet = TRUE
-  )
+  x <- fit_tt
 
 
   # mcu:

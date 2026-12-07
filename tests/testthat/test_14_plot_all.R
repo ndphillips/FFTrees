@@ -38,10 +38,7 @@ test_that("Graphics parameters are not changed by plotting", {
 
 # - Plotting 'what' variants: ----------
 
-x_tt <- FFTrees(diagnosis ~ .,
-                data = heart.train,
-                data.test = heart.test,
-                quiet = TRUE)
+x_tt <- fit_tt
 
 
 test_that("plot() runs for each 'what' variant", {

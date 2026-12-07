@@ -34,9 +34,7 @@ test_that("Plotting cues by showcues() works", {
 
 test_that("showcues() runs with top, main, and alt.goal options", {
 
-  x <- FFTrees(diagnosis ~ .,
-               data = heartdisease,
-               quiet = TRUE)
+  x <- fit_hd
 
   grDevices::pdf(tempfile(fileext = ".pdf"))  # plot into a null device
 

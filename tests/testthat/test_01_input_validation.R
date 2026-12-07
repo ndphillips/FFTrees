@@ -11,9 +11,7 @@ context("Verify input validation and error/warning paths")
 
 # - Create objects (for testing): ----------
 
-x_train <- FFTrees(diagnosis ~ .,
-                   data = heartdisease,
-                   quiet = TRUE)
+x_train <- fit_hd
 
 # Small data frames (for verify_train_test_data):
 df_a    <- data.frame(a = 1:3, b = 4:6)
@@ -42,11 +40,12 @@ test_that("FFTrees() errors on hard-deprecated arguments", {
 
 test_that("FFTrees() warns on soft-deprecated arguments", {
 
-  testthat::expect_warning(suppressMessages(FFTrees(diagnosis ~ ., data = heartdisease, force       = TRUE,   quiet = TRUE)), "force")
-  testthat::expect_warning(suppressMessages(FFTrees(diagnosis ~ ., data = heartdisease, rank.method = "ifan", quiet = TRUE)), "rank.method")
-  testthat::expect_warning(suppressMessages(FFTrees(diagnosis ~ ., data = heartdisease, store.data  = TRUE,   quiet = TRUE)), "store.data")
-  testthat::expect_warning(suppressMessages(FFTrees(diagnosis ~ ., data = heartdisease, verbose     = TRUE,   quiet = TRUE)), "verbose")
-  testthat::expect_warning(suppressMessages(FFTrees(diagnosis ~ ., data = heartdisease, rounding    = 1,      quiet = TRUE)), "rounding")
+  # Only the warnings matter here, so 1 cue suffices (for speed):
+  testthat::expect_warning(suppressMessages(FFTrees(diagnosis ~ age, data = heartdisease, force       = TRUE,   quiet = TRUE)), "force")
+  testthat::expect_warning(suppressMessages(FFTrees(diagnosis ~ age, data = heartdisease, rank.method = "ifan", quiet = TRUE)), "rank.method")
+  testthat::expect_warning(suppressMessages(FFTrees(diagnosis ~ age, data = heartdisease, store.data  = TRUE,   quiet = TRUE)), "store.data")
+  testthat::expect_warning(suppressMessages(FFTrees(diagnosis ~ age, data = heartdisease, verbose     = TRUE,   quiet = TRUE)), "verbose")
+  testthat::expect_warning(suppressMessages(FFTrees(diagnosis ~ age, data = heartdisease, rounding    = 1,      quiet = TRUE)), "rounding")
 
 })
 
@@ -166,7 +165,7 @@ test_that("FFTrees() accepts a custom goal (my.goal / my.goal.fun)", {
 
   acc <- function(hi, fa, mi, cr){ (hi + cr) / (hi + fa + mi + cr) }
 
-  x <- FFTrees(diagnosis ~ ., data = heartdisease,
+  x <- FFTrees(diagnosis ~ age + sex + thal, data = heartdisease,
                my.goal = "my_acc", my.goal.fun = acc,
                quiet = TRUE)
 
@@ -179,7 +178,7 @@ test_that("FFTrees() runs with user feedback for unusual options (quiet = FALSE)
 
   # sens.w != .50 without a 'wacc' goal triggers a feedback branch (expect NO error):
   testthat::expect_error(suppressWarnings(suppressMessages(invisible(capture.output(
-    FFTrees(diagnosis ~ ., data = heartdisease, sens.w = 0.7, quiet = FALSE))))), NA)
+    FFTrees(diagnosis ~ age + sex + thal, data = heartdisease, sens.w = 0.7, quiet = FALSE))))), NA)
 
 })
 
