@@ -41,5 +41,17 @@ test_that("Can use predict.FFTrees() for an FFTrees object", {
 })
 
 
+test_that("predict() supports raw probabilities and rejects 'sens.w'", {
+
+  prob <- predict(fit_tt, newdata = heart.test, type = "prob", method = "raw")
+
+  testthat::expect_equal(nrow(prob), nrow(heart.test))
+  testthat::expect_true(all(abs(rowSums(prob) - 1) < 1e-8))
+
+  testthat::expect_error(predict(fit_tt, newdata = heart.test, sens.w = .50), "deprecated")
+
+})
+
+
 # ----------
 # eof.

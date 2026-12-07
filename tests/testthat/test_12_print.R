@@ -101,5 +101,23 @@ test_that("print() applies a supplied data frame as test data", {
 })
 
 
+test_that("print() warns when the 'best' tree and the data do not match", {
+
+  testthat::expect_warning(utils::capture.output(print(fit_tt, tree = "best.train", data = "test")), "best.train")
+  testthat::expect_warning(utils::capture.output(print(fit_tt, tree = "best.test",  data = "train")), "best.test")
+
+})
+
+
+test_that("print() shows the title of an FFTrees object", {
+
+  x <- fit_hd
+  x$params$main <- "My title"
+
+  testthat::expect_output(print(x), "My title")
+
+})
+
+
 # ----------
 # eof.

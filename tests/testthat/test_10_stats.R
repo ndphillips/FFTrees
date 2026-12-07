@@ -165,5 +165,44 @@ test_that("classtable() and add_stats() compute a custom goal (my.goal / my.goal
 })
 
 
+# - classtable(): NA values and empty inputs: ----------
+
+
+test_that("classtable() reports and ignores NA values", {
+
+  pred <- c(TRUE, NA,   FALSE, TRUE)
+  crit <- c(TRUE, TRUE, FALSE, NA)
+
+  msg <- testthat::capture_messages(
+    ct <- classtable(prediction_v = pred, criterion_v = crit, sens.w = .50, quiet_mis = FALSE)
+  )
+  msg <- paste(msg, collapse = " ")
+
+  testthat::expect_match(msg, "NA value in prediction_v")
+  testthat::expect_equal(ct$n, 2)  # only 2 complete cases
+
+})
+
+
+test_that("classtable() returns NA statistics for empty inputs", {
+
+  ct <- classtable(prediction_v = logical(0), criterion_v = logical(0), sens.w = .50)
+
+  testthat::expect_true(is.na(ct$acc))
+  testthat::expect_true(is.na(ct$hi))
+
+})
+
+
+test_that("classtable() errors on vectors of different lengths", {
+
+  testthat::expect_error(
+    classtable(prediction_v = c(TRUE, FALSE, TRUE), criterion_v = c(TRUE, FALSE), sens.w = .50),
+    "Different lengths"
+  )
+
+})
+
+
 # ----------
 # eof.

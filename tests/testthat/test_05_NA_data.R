@@ -109,5 +109,23 @@ test_that("clean_data() converts a character criterion to logical", {
 })
 
 
+test_that("FFTrees() reports dropping NA values of numeric cues", {
+
+  df <- heartdisease
+  df$age[1:5] <- NA
+
+  utils::capture.output(
+    msg <- testthat::capture_messages(
+      x <- FFTrees(diagnosis ~ age + sex, data = df,
+                   quiet = list(ini = TRUE, fin = TRUE, mis = FALSE, set = TRUE)))
+  )
+  msg <- paste(msg, collapse = " ")
+
+  testthat::expect_match(msg, "Dropping 5 NA values")
+  testthat::expect_s3_class(x, "FFTrees")
+
+})
+
+
 # ----------
 # eof.

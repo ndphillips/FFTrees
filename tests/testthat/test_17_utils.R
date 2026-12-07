@@ -323,5 +323,34 @@ test_that("fact_clean() drops only test cases with factor values unseen in train
 })
 
 
+# - get_best_tree(): missing test data and custom goals: ----------
+
+
+test_that("get_best_tree() uses training data when there are no test data", {
+
+  testthat::expect_message(res <- get_best_tree(x_train, data = "test", goal = "bacc"), "only contains training")
+  testthat::expect_equal(res, x_train$trees$best$train)
+
+})
+
+
+test_that("get_best_tree() can maximize or minimize a custom goal", {
+
+  x <- FFTrees(diagnosis ~ age + sex + thal, data = heartdisease,
+               my.goal = "n_err", my.goal.fun = function(hi, fa, mi, cr){ fa + mi },
+               quiet = TRUE)
+  x$params$quiet <- list(set = FALSE)  # enable user feedback
+
+  testthat::expect_output(t_max <- get_best_tree(x, data = "train", goal = "n_err"), "maximize")
+  testthat::expect_output(t_min <- get_best_tree(x, data = "train", goal = "n_err", my.goal.max = FALSE), "minimize")
+
+  n_err <- x$trees$stats$train$n_err
+
+  testthat::expect_equal(n_err[x$trees$stats$train$tree == t_max], max(n_err))
+  testthat::expect_equal(n_err[x$trees$stats$train$tree == t_min], min(n_err))
+
+})
+
+
 # ----------
 # eof.
