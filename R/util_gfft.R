@@ -526,7 +526,7 @@ add_nodes <- function(fft,
   if (length(unique(len_set_args)) > 1){
 
     # Error message:
-    stop("edit_nodes: All modifier args (e.g., nodes, ..., exit) must have the same length.")
+    stop("add_nodes: All modifier args (e.g., nodes, ..., exit) must have the same length.")
   }
 
   n_cues  <- nrow(fft)         # N of existing fft nodes
@@ -975,7 +975,7 @@ select_nodes <- function(fft, nodes = NA, quiet = FALSE){
 
     missing_nodes <- setdiff(nodes, 1:n_cues)
 
-    nodes <- setdiff(nodes, missing_nodes)  # remove missing nodes
+    nodes <- nodes[!(nodes %in% missing_nodes)]  # remove missing nodes (but keep duplicates)
 
     # Provide user feedback:
     if (any(sapply(quiet, isFALSE))){
@@ -1001,12 +1001,12 @@ select_nodes <- function(fft, nodes = NA, quiet = FALSE){
   # Special case 2:
   if (any(duplicated(nodes))){
 
+    duplicated_nodes <- unique(nodes[duplicated(nodes)])  # before removing them
+
     nodes <- unique(nodes)  # remove duplicated nodes
 
     # Provide user feedback:
     if (any(sapply(quiet, isFALSE))){
-
-      duplicated_nodes <- unique(nodes[duplicated(nodes)])
 
       msg <- paste0("select_nodes: Duplicated nodes are selected only once: ",
                     paste(duplicated_nodes, collapse = ", "))
@@ -1225,8 +1225,16 @@ edit_nodes <- function(fft,
 
     }
 
-    # Remove missing nodes:
-    nodes <- setdiff(nodes, missing_nodes)
+    # Remove missing nodes AND their corresponding values
+    # (so that each remaining value stays with its node):
+    ix_keep <- nodes %in% 1:n_cues
+
+    nodes     <- nodes[ix_keep]
+    class     <- class[ix_keep]
+    cue       <- cue[ix_keep]
+    direction <- direction[ix_keep]
+    threshold <- threshold[ix_keep]
+    exit      <- exit[ix_keep]
 
   } # if sc 1.
 
