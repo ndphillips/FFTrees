@@ -34,7 +34,6 @@
 #' @seealso
 #' \code{\link{FFTrees}} for creating FFTs from and applying them to data.
 #'
-#' @importFrom testthat expect_true
 #' @importFrom tibble as_tibble tibble
 #'
 #' @export
@@ -50,8 +49,8 @@ fftrees_apply <- function(x,
 
   # Verify inputs: ----
 
-  testthat::expect_s3_class(x, class = "FFTrees")
-  testthat::expect_true(mydata %in% c("train", "test"))
+  assert_true(inherits(x, "FFTrees"), info = "Argument x is not an FFTrees object")
+  assert_true(mydata %in% c("train", "test"))
 
 
   # Provide user feedback: ----
@@ -76,7 +75,7 @@ fftrees_apply <- function(x,
 
     if (is.null(newdata)) {
 
-      testthat::expect_true(!is.null(x$data$test))
+      assert_true(!is.null(x$data$test))
 
     } else {
 

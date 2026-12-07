@@ -27,15 +27,15 @@ inwords <- function(x, data = NULL, tree = 1) {
 
   # Verify inputs: ----
 
-  testthat::expect_s3_class(x, class = "FFTrees")
+  assert_true(inherits(x, "FFTrees"), info = "Argument x is not an FFTrees object")
 
-  testthat::expect_true(dplyr::near(tree %% 1, 0))  # tree is an integer
+  assert_true(dplyr::near(tree %% 1, 0))  # tree is an integer
 
   if (is.null(data) == FALSE) {
 
     data <- tolower(data)  # 4robustness
 
-    testthat::expect_true(data %in% c("train", "test"))
+    assert_true(data %in% c("train", "test"))
     # if (!data %in% c("test", "train")){
     #  stop("The data to print must be 'test' or 'train'.")
     # }

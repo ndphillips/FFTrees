@@ -14,13 +14,9 @@ context("Predict FFT results for new data")
 test_that("Can use predict.FFTrees() for an FFTrees object", {
 
   # Create FFTrees object x:
-  data_train <- heart.train
-  data_test  <- heart.test
+  data_test <- heart.test
 
-  x <- FFTrees(diagnosis ~ .,
-    data = data_train,
-    quiet = TRUE
-  )
+  x <- fit_tt
 
   # Predictions for data_test:
   class_test_pred <- predict(x, newdata = data_test)
@@ -41,6 +37,18 @@ test_that("Can use predict.FFTrees() for an FFTrees object", {
   # No variation in class outcomes when prob_1 is the same
   out <- aggregate(class ~ prob_1, FUN = sd, data = both_test_pred)
   testthat::expect_true(all(out$class == 0))
+
+})
+
+
+test_that("predict() supports raw probabilities and rejects 'sens.w'", {
+
+  prob <- predict(fit_tt, newdata = heart.test, type = "prob", method = "raw")
+
+  testthat::expect_equal(nrow(prob), nrow(heart.test))
+  testthat::expect_true(all(abs(rowSums(prob) - 1) < 1e-8))
+
+  testthat::expect_error(predict(fit_tt, newdata = heart.test, sens.w = .50), "deprecated")
 
 })
 

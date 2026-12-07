@@ -59,15 +59,15 @@ fftrees_cuerank <- function(x = NULL,
   # Verify inputs: ----
 
   # x:
-  testthat::expect_true(!is.null(x))
-  testthat::expect_s3_class(x, class = "FFTrees")
+  assert_true(!is.null(x))
+  assert_true(inherits(x, "FFTrees"), info = "Argument x is not an FFTrees object")
 
   # newdata:
-  testthat::expect_true(!is.null(newdata))
-  testthat::expect_true(is.data.frame(newdata), info = "Provided 'newdata' are not a data.frame")
+  assert_true(!is.null(newdata))
+  assert_true(is.data.frame(newdata), info = "Provided 'newdata' are not a data.frame")
 
   # data:
-  testthat::expect_true(data %in% c("train", "test", "dynamic"))  # type of data
+  assert_true(data %in% c("train", "test", "dynamic"))  # type of data
 
 
   # Define criterion (vector) and cues (data.frame): ----
@@ -78,7 +78,7 @@ fftrees_cuerank <- function(x = NULL,
   cue_n <- ncol(cue_df)
 
   # Verify: Make sure there is variance in the criterion!
-  testthat::expect_true(length(unique(criterion_v)) > 1)
+  assert_true(length(unique(criterion_v)) > 1)
 
   # Store safe copy:
   criterion_v_org <- criterion_v

@@ -41,7 +41,6 @@
 #' \code{\link{fftrees_wordstofftrees}} for creating FFTs from verbal descriptions;
 #' \code{\link{FFTrees}} for creating FFTs from and applying them to data.
 #'
-#' @import testthat
 #'
 #' @export
 
@@ -63,7 +62,7 @@ fftrees_define <- function(x,
 
   # Verify inputs: ------
 
-  testthat::expect_s3_class(x, class = "FFTrees")
+  assert_true(inherits(x, "FFTrees"), info = "Argument x is not an FFTrees object")
 
 
   # Main: Distinguish between 4 use cases ------
@@ -111,7 +110,7 @@ fftrees_define <- function(x,
   } else if (!is.null(object)) { # 2. Use FFTs from object: ----
 
     # Verify object$trees$definitions:
-    testthat::expect_true(!is.null(object$trees$definitions))
+    assert_true(!is.null(object$trees$definitions))
 
     # Change x by using the tree definitions of object:
     x$trees$definitions <- object$trees$definitions

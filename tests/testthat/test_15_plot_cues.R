@@ -34,9 +34,7 @@ test_that("Plotting cues by showcues() works", {
 
 test_that("showcues() runs with top, main, and alt.goal options", {
 
-  x <- FFTrees(diagnosis ~ .,
-               data = heartdisease,
-               quiet = TRUE)
+  x <- fit_hd
 
   grDevices::pdf(tempfile(fileext = ".pdf"))  # plot into a null device
 
@@ -45,6 +43,53 @@ test_that("showcues() runs with top, main, and alt.goal options", {
   testthat::expect_error(suppressWarnings(suppressMessages(showcues(x, alt.goal = "cost", quiet = TRUE))), NA)
 
   grDevices::dev.off()
+
+})
+
+
+# - showcues(): wacc goals, provided cue accuracies, and errors: ----------
+
+
+x_wacc <- FFTrees(diagnosis ~ age + sex + thal, data = heartdisease,
+                  sens.w = .70, main = "Heart", quiet = TRUE)
+
+
+test_that("showcues() ranks cues by 'wacc' when sens.w differs from .50", {
+
+  testthat::expect_output(showcues(x_wacc, quiet = FALSE), "Plotting cue training statistics")
+
+})
+
+
+test_that("showcues() accepts a data frame of cue accuracies", {
+
+  testthat::expect_output(
+    showcues(x_wacc, cue.accuracies = x_wacc$cues$stats$train, quiet = FALSE),
+    "cue.accuracies provided"
+  )
+
+})
+
+
+test_that("showcues() errors without usable cue statistics", {
+
+  testthat::expect_error(showcues(quiet = TRUE), "No data frame")
+
+  x <- x_wacc
+  x$cues$stats$train <- NULL
+
+  testthat::expect_error(showcues(x, quiet = TRUE), "no cue training statistics")
+  testthat::expect_error(showcues(x_wacc, alt.goal = "bogus", quiet = TRUE), "does not correspond")
+
+})
+
+
+test_that("showcues() works with cue accuracies but without an FFTrees object", {
+
+  testthat::expect_output(
+    showcues(cue.accuracies = x_wacc$cues$stats$train, quiet = list(set = FALSE)),
+    "ranked by wacc"
+  )
 
 })
 

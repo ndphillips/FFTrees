@@ -89,10 +89,10 @@ read_fft_df <- function(ffts_df, tree = 1){
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_ffts_df(ffts_df)) # verify structure and content
+  assert_true(verify_ffts_df(ffts_df)) # verify structure and content
 
-  testthat::expect_true(is.numeric(tree))
-  testthat::expect_true(length(tree) == 1)
+  assert_true(is.numeric(tree))
+  assert_true(length(tree) == 1)
 
   if (!(tree %in% ffts_df$tree)){
     # Error message:
@@ -215,10 +215,10 @@ write_fft_df <- function(fft, tree = -99L){
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft)) # verify structure and content
+  assert_true(verify_fft_as_df(fft)) # verify structure and content
 
-  testthat::expect_true(is.numeric(tree))
-  testthat::expect_true(length(tree) == 1)
+  assert_true(is.numeric(tree))
+  assert_true(length(tree) == 1)
 
 
   # Key values:
@@ -498,10 +498,10 @@ add_nodes <- function(fft,
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft))
+  assert_true(verify_fft_as_df(fft))
 
   if (!all(is.na(direction))){
-    testthat::expect_true(verify_dir_sym(direction))
+    assert_true(verify_dir_sym(direction))
   }
 
   if (all(is.na(nodes))) { # catch case 0:
@@ -516,7 +516,7 @@ add_nodes <- function(fft,
   }
 
   nodes <- as.integer(nodes)
-  testthat::expect_true(is.integer(nodes), info = "nodes must be an integer vector")
+  assert_true(is.integer(nodes), info = "nodes must be an integer vector")
 
   # Do all args have same length:
   key_args <- list(nodes, class, cue, direction, threshold, exit)  # my.node
@@ -526,7 +526,7 @@ add_nodes <- function(fft,
   if (length(unique(len_set_args)) > 1){
 
     # Error message:
-    stop("edit_nodes: All modifier args (e.g., nodes, ..., exit) must have the same length.")
+    stop("add_nodes: All modifier args (e.g., nodes, ..., exit) must have the same length.")
   }
 
   n_cues  <- nrow(fft)         # N of existing fft nodes
@@ -656,7 +656,7 @@ add_nodes <- function(fft,
   # row.names(fft_mod) <- 1:nrow(fft_mod)
 
   # Verify output:
-  testthat::expect_true(verify_fft_as_df(fft_mod))
+  assert_true(verify_fft_as_df(fft_mod))
 
   return(fft_mod)
 
@@ -763,7 +763,7 @@ drop_nodes <- function(fft, nodes = NA, quiet = FALSE){
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft))
+  assert_true(verify_fft_as_df(fft))
 
   if (all(is.na(nodes))) { # catch case 0:
 
@@ -777,7 +777,7 @@ drop_nodes <- function(fft, nodes = NA, quiet = FALSE){
   }
 
   nodes <- as.integer(nodes)
-  testthat::expect_true(is.integer(nodes), info = "nodes must be an integer vector")
+  assert_true(is.integer(nodes), info = "nodes must be an integer vector")
 
   n_cues <- nrow(fft)
 
@@ -856,7 +856,7 @@ drop_nodes <- function(fft, nodes = NA, quiet = FALSE){
   row.names(fft_mod) <- 1:nrow(fft_mod)
 
   # Verify output:
-  testthat::expect_true(verify_fft_as_df(fft_mod))
+  assert_true(verify_fft_as_df(fft_mod))
 
   return(fft_mod)
 
@@ -952,7 +952,7 @@ select_nodes <- function(fft, nodes = NA, quiet = FALSE){
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft))
+  assert_true(verify_fft_as_df(fft))
 
   if (all(is.na(nodes))) { # catch case 0:
 
@@ -965,7 +965,7 @@ select_nodes <- function(fft, nodes = NA, quiet = FALSE){
 
 
   nodes <- as.integer(nodes)
-  testthat::expect_true(is.integer(nodes), info = "nodes must be an integer vector")
+  assert_true(is.integer(nodes), info = "nodes must be an integer vector")
 
   n_cues <- nrow(fft)
 
@@ -975,7 +975,7 @@ select_nodes <- function(fft, nodes = NA, quiet = FALSE){
 
     missing_nodes <- setdiff(nodes, 1:n_cues)
 
-    nodes <- setdiff(nodes, missing_nodes)  # remove missing nodes
+    nodes <- nodes[!(nodes %in% missing_nodes)]  # remove missing nodes (but keep duplicates)
 
     # Provide user feedback:
     if (any(sapply(quiet, isFALSE))){
@@ -1001,12 +1001,12 @@ select_nodes <- function(fft, nodes = NA, quiet = FALSE){
   # Special case 2:
   if (any(duplicated(nodes))){
 
+    duplicated_nodes <- unique(nodes[duplicated(nodes)])  # before removing them
+
     nodes <- unique(nodes)  # remove duplicated nodes
 
     # Provide user feedback:
     if (any(sapply(quiet, isFALSE))){
-
-      duplicated_nodes <- unique(nodes[duplicated(nodes)])
 
       msg <- paste0("select_nodes: Duplicated nodes are selected only once: ",
                     paste(duplicated_nodes, collapse = ", "))
@@ -1062,7 +1062,7 @@ select_nodes <- function(fft, nodes = NA, quiet = FALSE){
   row.names(fft_mod) <- 1:nrow(fft_mod)
 
   # Verify output:
-  testthat::expect_true(verify_fft_as_df(fft_mod))
+  assert_true(verify_fft_as_df(fft_mod))
 
   return(fft_mod)
 
@@ -1184,7 +1184,7 @@ edit_nodes <- function(fft,
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft))
+  assert_true(verify_fft_as_df(fft))
 
   if (all(is.na(nodes))) { # catch case 0:
 
@@ -1198,7 +1198,7 @@ edit_nodes <- function(fft,
   }
 
   nodes <- as.integer(nodes)
-  testthat::expect_true(is.integer(nodes), info = "nodes must be an integer vector")
+  assert_true(is.integer(nodes), info = "nodes must be an integer vector")
 
   # Do all args have same length:
   key_args <- list(nodes, class, cue, direction, threshold, exit) # my.node
@@ -1225,8 +1225,16 @@ edit_nodes <- function(fft,
 
     }
 
-    # Remove missing nodes:
-    nodes <- setdiff(nodes, missing_nodes)
+    # Remove missing nodes AND their corresponding values
+    # (so that each remaining value stays with its node):
+    ix_keep <- nodes %in% 1:n_cues
+
+    nodes     <- nodes[ix_keep]
+    class     <- class[ix_keep]
+    cue       <- cue[ix_keep]
+    direction <- direction[ix_keep]
+    threshold <- threshold[ix_keep]
+    exit      <- exit[ix_keep]
 
   } # if sc 1.
 
@@ -1350,7 +1358,7 @@ edit_nodes <- function(fft,
   # row.names(fft_mod) <- 1:nrow(fft_mod)
 
   # Verify output:
-  testthat::expect_true(verify_fft_as_df(fft_mod))
+  assert_true(verify_fft_as_df(fft_mod))
 
   return(fft_mod)
 
@@ -1445,7 +1453,7 @@ flip_exits <- function(fft, nodes = NA, quiet = FALSE){
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft))
+  assert_true(verify_fft_as_df(fft))
 
   if (all(is.na(nodes))) { # catch case 0:
 
@@ -1459,7 +1467,7 @@ flip_exits <- function(fft, nodes = NA, quiet = FALSE){
   }
 
   nodes <- as.integer(nodes)
-  testthat::expect_true(is.integer(nodes), info = "nodes must be an integer vector")
+  assert_true(is.integer(nodes), info = "nodes must be an integer vector")
 
   n_cues <- nrow(fft)
 
@@ -1524,7 +1532,7 @@ flip_exits <- function(fft, nodes = NA, quiet = FALSE){
   # Output: ----
 
   # Verify output:
-  testthat::expect_true(verify_fft_as_df(fft_mod))
+  assert_true(verify_fft_as_df(fft_mod))
 
   return(fft_mod)
 
@@ -1616,18 +1624,18 @@ reorder_nodes <- function(fft, order = NA, quiet = FALSE){
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft)) # verify structure and content
+  assert_true(verify_fft_as_df(fft)) # verify structure and content
   n_cues <- nrow(fft)
 
   if (all(is.na(order))){
     order <- 1:n_cues  # default: no change
   }
 
-  testthat::expect_true(is.numeric(order))
-  testthat::expect_true(n_cues == length(order),
-                        info = paste0("FFT has ", n_cues, " cues, but order has length ", length(order)))
-  testthat::expect_true(all.equal(sort(order), 1:n_cues),
-                        info = paste0("order must be a permutation of the cues in fft"))
+  assert_true(is.numeric(order))
+  assert_true(n_cues == length(order),
+              info = paste0("FFT has ", n_cues, " cues, but order has length ", length(order)))
+  assert_true(all.equal(sort(order), 1:n_cues),
+              info = paste0("order must be a permutation of the cues in fft"))
 
 
   if (all(order == 1:n_cues)) { # catch case:
@@ -1686,7 +1694,7 @@ reorder_nodes <- function(fft, order = NA, quiet = FALSE){
   row.names(fft_mod) <- 1:nrow(fft_mod)
 
   # Verify output:
-  testthat::expect_true(verify_fft_as_df(fft_mod))
+  assert_true(verify_fft_as_df(fft_mod))
 
   return(fft_mod)
 
@@ -1755,7 +1763,7 @@ all_node_orders <- function(fft, quiet = FALSE){
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft))
+  assert_true(verify_fft_as_df(fft))
 
   # Initialize:
   out <- NULL
@@ -1836,7 +1844,7 @@ all_exit_structures <- function(fft, quiet = FALSE){
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft))
+  assert_true(verify_fft_as_df(fft))
 
   # Initialize:
   out <- NULL
@@ -1915,7 +1923,7 @@ all_node_subsets <- function(fft, quiet = FALSE){
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft))
+  assert_true(verify_fft_as_df(fft))
 
   # Initialize:
   out <- NULL
@@ -1991,7 +1999,7 @@ all_fft_variants <- function(fft, quiet = FALSE){
   # Prepare: ------
 
   # Verify inputs:
-  testthat::expect_true(verify_fft_as_df(fft))
+  assert_true(verify_fft_as_df(fft))
 
   # Initialize:
   out <- NULL

@@ -30,7 +30,6 @@ knitr::opts_chunk$set(collapse = FALSE,
 ```{r pkgs, echo = FALSE, message = FALSE, results = 'hide'}
 library(FFTrees)
 library(dplyr)
-library(testthat)
 library(tidyselect)
 library(magrittr)
 library(knitr)

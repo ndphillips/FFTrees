@@ -349,7 +349,7 @@ FFTrees <- function(formula = NULL,
   if (!is.null(object)) { # an FFTrees object is provided:
 
     # Verify:
-    testthat::expect_s3_class(object, class = "FFTrees")
+    assert_true(inherits(object, "FFTrees"), info = "Argument object is not an FFTrees object")
 
     # Fill in some missing defaults by current object values:
 
@@ -395,7 +395,7 @@ FFTrees <- function(formula = NULL,
 
     # ToDo: Verify integrity of tree definitions:
     # 1. tree.definitions contains valid tree definitions (in appropriate format):
-    testthat::expect_true(verify_ffts_df(tree.definitions))
+    assert_true(verify_ffts_df(tree.definitions))
 
     # 2. tree.definitions fit to provided data (see verify_all_cues_in_data() in helper.R)
 

@@ -11,12 +11,15 @@ context("Rounding numeric cue thresholds by 'digits'")
 
 # - Rounding thresholds via 'digits': ----------
 
+x_d0 <- FFTrees(diagnosis ~ .,
+                data = heartdisease,
+                digits = 0,
+                quiet = TRUE)
+
 
 test_that("digits is stored as x$params$digits (default = 2)", {
 
-  x <- FFTrees(diagnosis ~ .,
-               data = heartdisease,
-               quiet = TRUE)
+  x <- fit_hd
 
   expect_equal(x$params$digits, 2L)
 
@@ -25,10 +28,7 @@ test_that("digits is stored as x$params$digits (default = 2)", {
 
 test_that("digits is stored when set by the user", {
 
-  x <- FFTrees(diagnosis ~ .,
-               data = heartdisease,
-               digits = 0,
-               quiet = TRUE)
+  x <- x_d0
 
   expect_equal(x$params$digits, 0L)
 
@@ -37,10 +37,7 @@ test_that("digits is stored when set by the user", {
 
 test_that("digits = 0 rounds numeric cue thresholds to integers", {
 
-  x <- FFTrees(diagnosis ~ .,
-               data = heartdisease,
-               digits = 0,
-               quiet = TRUE)
+  x <- x_d0
 
   cue_stats <- x$cues$stats$train
 
@@ -57,13 +54,8 @@ test_that("digits = 0 rounds numeric cue thresholds to integers", {
 
 test_that("FFT-in-words uses x$params$digits for rounding", {
 
-  x1 <- FFTrees(diagnosis ~ .,
-                data = heartdisease,
-                digits = 1,
-                quiet = TRUE)
-
   # Re-expressing in words should not error and should respect stored digits:
-  words <- inwords(x1, data = "train")
+  words <- inwords(x_d0, data = "train")
 
   expect_type(words, "character")
 
