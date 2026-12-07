@@ -173,7 +173,7 @@ showcues <- function(x = NULL,
 
 
   # Compose subnote:
-  if (goal == "wacc"){
+  if ((goal == "wacc") && !is.null(x$params$sens.w)){ # report sens.w (only known from x):
     sens.w  <- x$params$sens.w
     subnote <- paste0("Cue accuracies ranked by ", goal, " (sens.w = ", round(sens.w, 2), ")")
   } else {
