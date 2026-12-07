@@ -24,7 +24,6 @@
 #'
 #' @return A data frame containing accuracy statistics for factor thresholds.
 #'
-#' @import testthat
 #' @importFrom magrittr "%>%"
 #'
 #' @seealso \code{\link{fftrees_threshold_numeric_grid}} for numeric cues.
@@ -53,12 +52,12 @@ fftrees_threshold_factor_grid <- function(thresholds = NULL,
 
   if (!allow_NA_crit){
 
-    testthat::expect_true(!any(is.na(criterion_v)))
+    assert_true(!any(is.na(criterion_v)))
 
   }
 
   # No NA values (any more):
-  testthat::expect_true(!any(is.na(cue_v)), info = "Cannot compute thresholds for cues with NA values")
+  assert_true(!any(is.na(cue_v)), info = "Cannot compute thresholds for cues with NA values")
   # Note: Any NA values in categorical variables have been turned into an <NA> level (if allow_NA_pred).
 
 

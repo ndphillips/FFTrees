@@ -59,7 +59,6 @@
 #' \code{\link{fftrees_define}} for defining FFTs;
 #' \code{\link{FFTrees}} for creating FFTs from and applying them to data.
 #'
-#' @import testthat
 #' @importFrom magrittr "%>%"
 #' @importFrom tibble as_tibble
 #'
@@ -117,8 +116,8 @@ fftrees_create <- function(formula = NULL,
 
   # data: ----
 
-  testthat::expect_true(!is.null(data), info = "data is NULL")
-  testthat::expect_true(is.data.frame(data), info = "data is not a dataframe")
+  assert_true(!is.null(data), info = "data is NULL")
+  assert_true(is.data.frame(data), info = "data is not a dataframe")
 
 
   # formula: ----
@@ -133,23 +132,23 @@ fftrees_create <- function(formula = NULL,
 
   # algorithm: ----
 
-  testthat::expect_true(!is.null(algorithm), info = "algorithm is NULL")
-  testthat::expect_true(algorithm %in% algorithm_options)  # use global constant
+  assert_true(!is.null(algorithm), info = "algorithm is NULL")
+  assert_true(algorithm %in% algorithm_options)  # use global constant
 
 
   # sens.w: ----
 
-  testthat::expect_true(!is.null(sens.w), info = "sens.w is NULL")
-  testthat::expect_lte(sens.w, expected = 1)
-  testthat::expect_gte(sens.w, expected = 0)
+  assert_true(!is.null(sens.w), info = "sens.w is NULL")
+  assert_true(is.numeric(sens.w) && (length(sens.w) == 1) && (sens.w <= 1), info = "sens.w must be a number from 0 to 1")
+  assert_true(sens.w >= 0, info = "sens.w must be a number from 0 to 1")
 
 
   # digits: ----
 
-  testthat::expect_true(!is.null(digits), info = "digits is NULL")
-  testthat::expect_true(is.numeric(digits), info = "digits is not numeric")
-  testthat::expect_true(length(digits) == 1, info = "digits is not of length 1")
-  testthat::expect_gte(digits, expected = 0)
+  assert_true(!is.null(digits), info = "digits is NULL")
+  assert_true(is.numeric(digits), info = "digits is not numeric")
+  assert_true(length(digits) == 1, info = "digits is not of length 1")
+  assert_true(digits >= 0, info = "digits must not be negative")
 
   digits <- as.integer(digits)  # coerce to integer
 
@@ -210,8 +209,8 @@ fftrees_create <- function(formula = NULL,
   } # if (is.null(goal)) else.
 
   # Verify goal:
-  testthat::expect_true(!is.null(goal), info = "goal is NULL")
-  testthat::expect_true(goal %in% valid_goal)
+  assert_true(!is.null(goal), info = "goal is NULL")
+  assert_true(goal %in% valid_goal)
 
   if ((goal == "wacc") & (!enable_wacc(sens.w))){ # correct to "bacc":
 
@@ -274,8 +273,8 @@ fftrees_create <- function(formula = NULL,
 
   # Verify goal.chase:
 
-  testthat::expect_true(!is.null(goal.chase), info = "goal.chase is NULL")
-  testthat::expect_true(goal.chase %in% valid_goal)
+  assert_true(!is.null(goal.chase), info = "goal.chase is NULL")
+  assert_true(goal.chase %in% valid_goal)
 
   if ((goal.chase == "wacc") & (!enable_wacc(sens.w))){ # correct to "bacc":
 
@@ -357,8 +356,8 @@ fftrees_create <- function(formula = NULL,
 
   # Verify goal.threshold:
 
-  testthat::expect_true(!is.null(goal.threshold), info = "goal.threshold is NULL")
-  testthat::expect_true(goal.threshold %in% valid_goal)
+  assert_true(!is.null(goal.threshold), info = "goal.threshold is NULL")
+  assert_true(goal.threshold %in% valid_goal)
 
   if ((goal.threshold == "wacc") & (!enable_wacc(sens.w))){ # correct to "bacc":
 
@@ -395,9 +394,9 @@ fftrees_create <- function(formula = NULL,
 
   if (!is.null(my.goal)){
 
-    testthat::expect_true(is.character(my.goal), info = "Provided 'my.goal' is not of type 'character'")
-    testthat::expect_true(length(my.goal) == 1,  info = "Provided 'my.goal' is not of length 1")
-    testthat::expect_true(is.function(my.goal.fun),  info = "Provided 'my.goal.fun' is not of type 'function'")
+    assert_true(is.character(my.goal), info = "Provided 'my.goal' is not of type 'character'")
+    assert_true(length(my.goal) == 1,  info = "Provided 'my.goal' is not of length 1")
+    assert_true(is.function(my.goal.fun),  info = "Provided 'my.goal.fun' is not of type 'function'")
 
     # my.goal.fun must only use 4 freq arguments:
     my_goal_arg_valid <- c("hi", "fa", "mi", "cr")
@@ -449,11 +448,11 @@ fftrees_create <- function(formula = NULL,
 
   numthresh.method_valid <- c("optimise", "median")
 
-  testthat::expect_true(substr(numthresh.method, 1, 1) %in% substr(numthresh.method_valid, 1, 1),
-                        info = paste0(
-                          "numthresh.method is not valid\nTry one of the following: ",
-                          paste(numthresh.method_valid, collapse = ", ")
-                        )
+  assert_true(substr(numthresh.method, 1, 1) %in% substr(numthresh.method_valid, 1, 1),
+              info = paste0(
+                "numthresh.method is not valid\nTry one of the following: ",
+                paste(numthresh.method_valid, collapse = ", ")
+              )
   )
 
 
@@ -461,11 +460,11 @@ fftrees_create <- function(formula = NULL,
 
   numthresh.n_valid <- c(3:20)
 
-  testthat::expect_true(numthresh.n %in% numthresh.n_valid,
-                        info = paste0(
-                          "numthresh.n is not valid\nTry one of the following: ",
-                          paste(numthresh.n_valid, collapse = ", ")
-                        )
+  assert_true(numthresh.n %in% numthresh.n_valid,
+              info = paste0(
+                "numthresh.n is not valid\nTry one of the following: ",
+                paste(numthresh.n_valid, collapse = ", ")
+              )
   )
 
 
@@ -493,8 +492,8 @@ fftrees_create <- function(formula = NULL,
 
   }
 
-  testthat::expect_true(!is.null(max.levels), info = "max.levels is NULL")
-  testthat::expect_true(max.levels %in% 1:6, info = "max.levels must be an integer between 1 and 6")
+  assert_true(!is.null(max.levels), info = "max.levels is NULL")
+  assert_true(max.levels %in% 1:6, info = "max.levels must be an integer between 1 and 6")
 
 
   # cost.outcomes: ----
@@ -544,10 +543,10 @@ fftrees_create <- function(formula = NULL,
   }
 
   # Verify cost.outcomes:
-  testthat::expect_true(!is.null(cost.outcomes), info = "cost.outcomes is NULL")
-  testthat::expect_type(cost.outcomes, type = "list")
-  testthat::expect_true(all(names(cost.outcomes) %in% c("hi", "fa", "mi", "cr")),
-                        info = "cost.outcomes must be a list in the form list(hi = a, fa = b, mi = c, cr = d)")
+  assert_true(!is.null(cost.outcomes), info = "cost.outcomes is NULL")
+  assert_true(typeof(cost.outcomes) == "list", info = "cost.outcomes is not a list")
+  assert_true(all(names(cost.outcomes) %in% c("hi", "fa", "mi", "cr")),
+              info = "cost.outcomes must be a list in the form list(hi = a, fa = b, mi = c, cr = d)")
 
 
   # cost.cues: ----
@@ -600,36 +599,36 @@ fftrees_create <- function(formula = NULL,
   # str(cost.cues)  # 4debugging
 
   # Verify cost.cues:
-  testthat::expect_true(!is.null(cost.cues), info = "cost.cues is NULL")
-  testthat::expect_type(cost.cues, type = "list")
-  testthat::expect_true(all(names(cost.cues) %in% names(data)),
-                        info = "At least one of the cue names specified in cost.cues is not in data")
+  assert_true(!is.null(cost.cues), info = "cost.cues is NULL")
+  assert_true(typeof(cost.cues) == "list", info = "cost.cues is not a list")
+  assert_true(all(names(cost.cues) %in% names(data)),
+              info = "At least one of the cue names specified in cost.cues is not in data")
 
 
   # stopping.rule: ----
 
-  testthat::expect_true(stopping.rule %in% stopping_rules,  # use global constant
-                        info = paste0("The stopping.rule must be in ('", paste(stopping_rules, collapse = "', '"), "')"))
+  assert_true(stopping.rule %in% stopping_rules,  # use global constant
+              info = paste0("The stopping.rule must be in ('", paste(stopping_rules, collapse = "', '"), "')"))
 
   # stopping.par: ----
 
   if (stopping.rule == "exemplars"){ # default: 0 < stopping.par < 1:
 
-    testthat::expect_gt(stopping.par, expected = 0)
-    testthat::expect_lt(stopping.par, expected = 1)
+    assert_true(is.numeric(stopping.par) && (length(stopping.par) == 1) && (stopping.par > 0) && (stopping.par < 1),
+                info = "stopping.par must be a number between 0 and 1")
 
   } else if (stopping.rule == "levels"){ # stopping.par must be a positive integer:
 
     stopping.par <- as.integer(stopping.par)  # aim to coerce to integer
 
-    testthat::expect_true(is.integer(stopping.par))
-    testthat::expect_gt(stopping.par, expected = 0)
+    assert_true(is.integer(stopping.par))
+    assert_true(stopping.par > 0, info = "stopping.par must be a positive integer")
 
   } else if (stopping.rule == "statdelta"){ # stopping.par must numeric:
 
     stopping.par <- as.numeric(stopping.par)  # aim to coerce to numeric
 
-    testthat::expect_true(is.numeric(stopping.par))
+    assert_true(is.numeric(stopping.par))
 
   } else { # unknown stopping.rule:
 
@@ -656,13 +655,13 @@ fftrees_create <- function(formula = NULL,
 
   # decision.labels: ----
 
-  testthat::expect_true(!is.null(decision.labels), info = "decision.labels is NULL")
-  testthat::expect_equal(length(decision.labels), 2)
+  assert_true(!is.null(decision.labels), info = "decision.labels is NULL")
+  assert_true(length(decision.labels) == 2, info = "decision.labels must be of length 2")
 
 
   # repeat.cues: ----
 
-  testthat::expect_type(repeat.cues, type = "logical")
+  assert_true(is.logical(repeat.cues), info = "repeat.cues is not of type logical")
 
 
   # 2. Verify and pre-process criterion and data: ------

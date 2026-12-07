@@ -18,8 +18,8 @@ apply_break <- function(direction,
                         cue.v,
                         cue.class) {
 
-  testthat::expect_true(direction %in% c("!=", "=", "<", "<=", ">", ">="))
-  testthat::expect_length(threshold.val, 1)
+  assert_true(direction %in% c("!=", "=", "<", "<=", ">", ">="))
+  assert_true(length(threshold.val) == 1)
 
   # direction = cue_direction_new
   # threshold.val = cue_threshold_new
@@ -235,12 +235,12 @@ get_best_tree <- function(x,
 
   # x: ----
 
-  testthat::expect_true(inherits(x, "FFTrees"),
-                        info = "Argument x is no FFTrees object")
+  assert_true(inherits(x, "FFTrees"),
+              info = "Argument x is no FFTrees object")
 
   # data: ----
 
-  testthat::expect_true(data %in% c("train", "test"))
+  assert_true(data %in% c("train", "test"))
 
   if (is.null(x$trees$stats$test) & (data == "test")){
     message("You asked for 'test' data, but x only contains training statistics. I'll use data = 'train' instead...")
@@ -295,7 +295,7 @@ get_best_tree <- function(x,
   }
 
   valid_tree_select_goal <- c(max_goals, min_goals)
-  testthat::expect_true(goal %in% valid_tree_select_goal)
+  assert_true(goal %in% valid_tree_select_goal)
 
 
   # Get tree stats (from x given data): ------
@@ -323,7 +323,7 @@ get_best_tree <- function(x,
   # print(paste0("Select best tree = ", tree))  # 4debugging
 
   tree <- as.integer(tree)  # aim to convert to integer
-  testthat::expect_true(is.integer(tree))  # verify integer
+  assert_true(is.integer(tree))  # verify integer
 
   return(tree) # as integer
 
@@ -480,7 +480,7 @@ get_exit_word <- function(data){
 get_fft_df <- function(x){
 
   # verify input:
-  testthat::expect_s3_class(x, class = "FFTrees")
+  assert_true(inherits(x, "FFTrees"), info = "Argument x is not an FFTrees object")
 
   # main: get definitions from object:
   x_tree_df <- x$trees$definitions  # definitions (as df/tibble)
@@ -507,14 +507,14 @@ get_fft_df <- function(x){
 get_lhs_formula <- function(formula){
 
   # Verify formula:
-  testthat::expect_true(!is.null(formula), info = "formula is NULL")
-  testthat::expect_type(formula, type = "language")
+  assert_true(!is.null(formula), info = "formula is NULL")
+  assert_true(typeof(formula) == "language", info = "formula is not a formula")
 
   # Main:
   lhs_name <- paste(formula)[2]
 
   # Verify lhs_name:
-  testthat::expect_true(!is.na(lhs_name), info = "lhs_name is NA")
+  assert_true(!is.na(lhs_name), info = "lhs_name is NA")
 
   # Output:
   return(lhs_name)

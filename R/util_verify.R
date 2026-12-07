@@ -5,6 +5,38 @@
 # Functions for validating or verifying stuff: ------
 
 
+# assert_true: ------
+
+# Goal: Stop with an error unless 'cond' is TRUE.
+#       A light-weight base R check for use in package functions
+#       (as testthat expectations are slow and intended for tests only).
+#
+# Inputs:
+# - cond: A condition that must evaluate to a single TRUE value.
+# - info: An optional error message
+#         (only evaluated when the check fails).
+#
+# Output:
+# - TRUE (invisibly), or an error.
+
+assert_true <- function(cond, info = NULL){
+
+  if (!isTRUE(cond)){
+
+    if (is.null(info)){
+      info <- paste(paste(deparse(substitute(cond)), collapse = " "), "is not TRUE")
+    }
+
+    stop(info, call. = FALSE)
+
+  }
+
+  invisible(TRUE)
+
+} # assert_true().
+
+
+
 # verify_data_and_criterion: ------
 
 # Inputs:
@@ -23,32 +55,30 @@
 verify_data_and_criterion <- function(data, criterion_name, mydata){
 
   # Verify data types:
-  testthat::expect_true(is.data.frame(data),
-                        info = paste0("The ", mydata, " data is not a data.frame"))
-  testthat::expect_true(is.character(criterion_name),
-                        info = paste0("The criterion_name is not of type character"))
+  assert_true(is.data.frame(data),
+              info = paste0("The ", mydata, " data is not a data.frame"))
+  assert_true(is.character(criterion_name),
+              info = paste0("The criterion_name is not of type character"))
 
   # Verify that criterion occurs in data:
-  testthat::expect_true(criterion_name %in% names(data),
-                        info = paste0("The criterion name '", criterion_name, "' does not occur in ", mydata, " data"))
+  assert_true(criterion_name %in% names(data),
+              info = paste0("The criterion name '", criterion_name, "' does not occur in ", mydata, " data"))
 
   # Verify the number of criterion values:
   if (!allow_NA_crit){ # default:
 
     # Verify that criterion does NOT contain NA values:
-    testthat::expect_true(all(!is.na(data[[criterion_name]])),
-                          info = "At least one of the criterion values are missing. Please remove NA values and try again")
+    assert_true(all(!is.na(data[[criterion_name]])),
+                info = "At least one of the criterion values are missing. Please remove NA values and try again")
 
     # Verify that criterion is binary:
-    testthat::expect_equal(length(unique(data[[criterion_name]])),
-                           expected = 2,
-                           info = "The criterion variable is non-binary")
+    assert_true(length(unique(data[[criterion_name]])) == 2,
+                info = "The criterion variable is non-binary")
 
   } else { # allow_NA_crit: the criterion must maximally contain 3 distinct values:
 
-    testthat::expect_lt(length(unique(data[[criterion_name]])),
-                        expected = 4)#,
-    # info = "The criterion variable must only contain binary values, plus optional NA values")
+    assert_true(length(unique(data[[criterion_name]])) < 4,
+                info = "The criterion variable must only contain binary values, plus optional NA values")
 
   }
 
@@ -245,9 +275,9 @@ verify_all_cues_in_data <- function(cues, data){
 
   # Verify inputs: ----
 
-  testthat::expect_true(length(cues) > 0)
-  testthat::expect_true(is.character(cues), info = "Provided 'cues' are not names (of type 'character')")
-  testthat::expect_true(is.data.frame(data), info = "Provided 'data' are not a data.frame")
+  assert_true(length(cues) > 0)
+  assert_true(is.character(cues), info = "Provided 'cues' are not names (of type 'character')")
+  assert_true(is.data.frame(data), info = "Provided 'data' are not a data.frame")
 
   # Initialize: ----
 
@@ -373,7 +403,7 @@ verify_tree_arg <- function(x, data, tree){
 verify_ffts_df <- function(ffts_df){
 
   # verify ffts_df:
-  testthat::expect_true(is.data.frame(ffts_df), info = "Input 'ffts_df' are not a data.frame")
+  assert_true(is.data.frame(ffts_df), info = "Input 'ffts_df' are not a data.frame")
 
   # verify nrow(ffts_df) > 0:
   if (nrow(ffts_df) < 1){
@@ -402,7 +432,7 @@ verify_ffts_df <- function(ffts_df){
 
       directions <- trimws(unlist(strsplit(x, split = fft_node_sep, fixed = TRUE)))
       # print(directions)  # 4debugging
-      testthat::expect_true(verify_dir_sym(directions))
+      assert_true(verify_dir_sym(directions))
 
     })
 
@@ -420,7 +450,7 @@ verify_ffts_df <- function(ffts_df){
 
       exits <- trimws(unlist(strsplit(x, split = fft_node_sep, fixed = TRUE)))
       # print(exits)  # 4debugging
-      testthat::expect_true(verify_exit_type(exits))
+      assert_true(verify_exit_type(exits))
 
     })
 
@@ -458,7 +488,7 @@ verify_ffts_df <- function(ffts_df){
 verify_fft_as_df <- function(fft_df){
 
   # verify fft_df:
-  testthat::expect_true(is.data.frame(fft_df), info = "Input 'fft_df' is not a data.frame")
+  assert_true(is.data.frame(fft_df), info = "Input 'fft_df' is not a data.frame")
 
   # verify nrow(fft_df) > 0:
   if (nrow(fft_df) < 1){
@@ -479,9 +509,9 @@ verify_fft_as_df <- function(fft_df){
     # Verify variables further (e.g., verify their contents):
     # ToDo: verify class (requires data)
     # ToDo: verify cue (requires data)
-    testthat::expect_true(verify_dir_sym(fft_df$direction))
+    assert_true(verify_dir_sym(fft_df$direction))
     # ToDo: verify threshold
-    testthat::expect_true(verify_exit_type(fft_df$exit))
+    assert_true(verify_exit_type(fft_df$exit))
 
     return(TRUE)
 

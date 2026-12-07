@@ -60,14 +60,14 @@ predict.FFTrees <- function(object = NULL,
 
   # Verify inputs: ----
 
-  testthat::expect_true(is.null(data), info = "data is deprecated in predict.FFTrees(). Use newdata instead")
-  testthat::expect_true(!is.null(newdata))
+  assert_true(is.null(data), info = "data is deprecated in predict.FFTrees(). Use newdata instead")
+  assert_true(!is.null(newdata))
 
   if (is.null(sens.w) == FALSE) {
     stop("sens.w is deprecated in predict.FFTrees() and ignored.")
   }
 
-  testthat::expect_true(type %in% c("both", "class", "prob"))
+  assert_true(type %in% c("both", "class", "prob"))
 
 
   # Provide user feedback: ----

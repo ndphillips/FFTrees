@@ -20,8 +20,8 @@ fftrees_ranktrees <- function(x,
 
   # Verify inputs: ----
 
-  testthat::expect_s3_class(x, class = "FFTrees")
-  testthat::expect_true(data %in% c("train", "test"))
+  assert_true(inherits(x, "FFTrees"), info = "Argument x is not an FFTrees object")
+  assert_true(data %in% c("train", "test"))
 
 
   # Initialize: ----

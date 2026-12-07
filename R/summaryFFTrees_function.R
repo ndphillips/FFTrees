@@ -53,17 +53,17 @@ summary.FFTrees <- function(object,
   # Prepare: ----
 
   # Verify inputs:
-  testthat::expect_true(class(object) == "FFTrees",
-                        info = "Argument object is no FFTrees object")
+  assert_true(class(object) == "FFTrees",
+              info = "Argument object is no FFTrees object")
 
   if (is.null(tree) == FALSE){
 
-    testthat::expect_true(is.numeric(tree),
-                          info = "Argument tree is not numeric")
+    assert_true(is.numeric(tree),
+                info = "Argument tree is not numeric")
 
     tol <- .Machine$double.eps^0.5
-    testthat::expect_true(all(abs(tree - round(tree)) < tol),
-                          info = "Argument tree is not an integer")
+    assert_true(all(abs(tree - round(tree)) < tol),
+                info = "Argument tree is not an integer")
 
   }
 
