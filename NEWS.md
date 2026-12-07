@@ -1,5 +1,5 @@
 
-# FFTrees 2.1.0.9005
+# FFTrees 2.1.0.9006
 
 This is the current development version of **FFTrees** at <https://github.com/ndphillips/FFTrees>. 
 
@@ -26,6 +26,8 @@ When `rounding` is still provided, its value is used as `digits` (with a depreca
 - Unify the internal cost sign convention: `add_stats()` now reports `cost`/`cost_dec` as positive magnitudes (consistent with `classtable()`), and cue/tree selection (`fftrees_cuerank()` and `fftrees_grow_fan()`) now explicitly minimizes `cost` 
 (i.e., maximizes cost efficiency); FFTs selected are unchanged. 
 
+- Replace **testthat** expectations in package functions by faster base R checks, so that **testthat** is now only suggested (rather than imported). Some error messages have changed. 
+
 
 <!-- Details: --> 
 
@@ -36,14 +38,20 @@ When `rounding` is still provided, its value is used as `digits` (with a depreca
 Fix minor bugs:
 
 - Fix a bug in `fact_clean()`, which compared a per-row vector to a scalar (via `all.equal()`) and thus removed _all_ test cases whenever the test set had more than one row; it now drops only cases with factor values that were not seen in the training data; 
-- Remove a dead code block in `summary.FFTrees()` that referenced an undefined `params_num` variable and raised an error when summarizing `FFTrees` objects with a weighted-accuracy goal (e.g., `sens.w != .50`, or `goal = "wacc"`). 
+- Fix `edit_nodes()` assigning values to wrong nodes when some `nodes` are missing from the FFT; 
+- Fix feedback messages of `select_nodes()` and `add_nodes()`; 
+- Fix errors for spelled-out `numthresh.method` values (e.g., `"median"`) and for `showcues()` without an `FFTrees` object; 
+- A `my.goal.fun` lacking some of `hi, fa, mi, cr` now yields a warning (not an error); 
+- `classtable()` now stops on vectors of unequal length; 
+- Remove dead code in `summary.FFTrees()` that referenced an undefined `params_num` variable and raised an error when summarizing a `FFTrees` object with a weighted-accuracy goal (e.g., `sens.w != .50`, or `goal = "wacc"`). 
 
 
 <!-- Package maintenance: --> 
 
 Maintenance:  
 
-- Improve the test suite, boosting code coverage beyond 85%; 
+- Improve test suite to boost speed and raise code coverage beyond 90%; 
+- Remove some debugging output when handling `NA` values in the criterion; 
 - Update documentation and examples. 
 
 
@@ -600,6 +608,6 @@ Thus, the main tree building function is now `FFTrees()` and the new tree object
 
 ------ 
 
-[File `NEWS.md` last updated on 2026-12-05.]
+[File `NEWS.md` last updated on 2026-12-07.]
 
 <!-- eof. -->
