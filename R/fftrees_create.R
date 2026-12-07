@@ -418,7 +418,15 @@ fftrees_create <- function(formula = NULL,
       missing_avec <- paste(missing_args, collapse = ", ")
       if (length(missing_args) < 2) {be <- "is"} else { be <- "are"}
 
-      cli::cli_alert_warning("my.goal.fun usually contains 4 arguments (hi, fa, mi, cr), but (", missing_avec, ") ", be, " missing")
+      cli::cli_alert_warning("my.goal.fun usually contains 4 arguments (hi, fa, mi, cr), but ({missing_avec}) {be} missing.")
+
+      # The function is later called with all 4 arguments:
+      # Wrap it, so that it only receives the arguments that it contains:
+      my_goal_fun_user <- my.goal.fun
+
+      my.goal.fun <- function(hi, fa, mi, cr){
+        do.call(my_goal_fun_user, list(hi = hi, fa = fa, mi = mi, cr = cr)[fn_arg_names])
+      }
 
     }
 
@@ -454,6 +462,9 @@ fftrees_create <- function(formula = NULL,
                 paste(numthresh.method_valid, collapse = ", ")
               )
   )
+
+  # Reduce to 1st letter ("o" or "m"), as used by fftrees_cuerank():
+  numthresh.method <- substr(numthresh.method, 1, 1)
 
 
   # numthresh.n: ----
