@@ -1,6 +1,6 @@
 # Changelog
 
-## FFTrees 2.1.0.9005
+## FFTrees 2.1.0.9006
 
 This is the current development version of **FFTrees** at
 <https://github.com/ndphillips/FFTrees>.
@@ -41,6 +41,10 @@ Changes since last release:
   now explicitly minimizes `cost` (i.e., maximizes cost efficiency);
   FFTs selected are unchanged.
 
+- Replace **testthat** expectations in package functions by faster base
+  R checks, so that **testthat** is now only suggested (rather than
+  imported). Some error messages have changed.
+
 ### Details
 
 Fix minor bugs:
@@ -52,15 +56,33 @@ Fix minor bugs:
   removed *all* test cases whenever the test set had more than one row;
   it now drops only cases with factor values that were not seen in the
   training data;
-- Remove a dead code block in
+- Fix
+  [`edit_nodes()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/edit_nodes.md)
+  assigning values to wrong nodes when some `nodes` are missing from the
+  FFT;
+- Fix feedback messages of
+  [`select_nodes()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/select_nodes.md)
+  and
+  [`add_nodes()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/add_nodes.md);
+- Fix errors for spelled-out `numthresh.method` values (e.g.,
+  `"median"`) and for
+  [`showcues()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/showcues.md)
+  without an `FFTrees` object;
+- A `my.goal.fun` lacking some of `hi, fa, mi, cr` now yields a warning
+  (not an error);
+- [`classtable()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/classtable.md)
+  now stops on vectors of unequal length;
+- Remove dead code in
   [`summary.FFTrees()`](https://www.nathanieldphillips.co/FFTrees/dev/reference/summary.FFTrees.md)
   that referenced an undefined `params_num` variable and raised an error
-  when summarizing `FFTrees` objects with a weighted-accuracy goal
+  when summarizing a `FFTrees` object with a weighted-accuracy goal
   (e.g., `sens.w != .50`, or `goal = "wacc"`).
 
 Maintenance:
 
-- Improve the test suite, boosting code coverage beyond 85%;
+- Improve test suite to boost speed and raise code coverage beyond 90%;
+- Remove some debugging output when handling `NA` values in the
+  criterion;
 - Update documentation and examples.
 
 ------------------------------------------------------------------------
@@ -687,4 +709,4 @@ Changes since last release:
 
 ------------------------------------------------------------------------
 
-\[File `NEWS.md` last updated on 2026-12-05.\]
+\[File `NEWS.md` last updated on 2026-12-07.\]

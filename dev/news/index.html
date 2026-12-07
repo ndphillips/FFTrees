@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">FFTrees</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.1.0.9005</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">2.1.0.9006</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,12 +42,12 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="2.1.0.9005" id="fftrees-2109005">FFTrees 2.1.0.9005<a class="anchor" aria-label="anchor" href="#fftrees-2109005"></a></h2>
+<h2 class="pkg-version" data-toc-text="2.1.0.9006" id="fftrees-2109006">FFTrees 2.1.0.9006<a class="anchor" aria-label="anchor" href="#fftrees-2109006"></a></h2>
 <p>This is the current development version of <strong>FFTrees</strong> at <a href="https://github.com/ndphillips/FFTrees" class="external-link uri">https://github.com/ndphillips/FFTrees</a>.</p>
 <p>Changes since last release:</p>
 <!-- Major: -->
 <div class="section level3">
-<h3 id="major-changes-2-1-0-9005">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-1-0-9005"></a></h3>
+<h3 id="major-changes-2-1-0-9006">Major changes<a class="anchor" aria-label="anchor" href="#major-changes-2-1-0-9006"></a></h3>
 <ul><li>Restore the rounding of numeric cue threshold values (from earlier versions) via a consistent <code>digits</code> parameter:
 <ul><li>
 <code><a href="../reference/FFTrees.html">FFTrees()</a></code> gains a <code>digits</code> argument (Default: <code>digits = 2</code>) whose value is stored as <code>x$params$digits</code> and passed along with the <code>FFTrees</code> object <code>x</code>.</li>
@@ -56,18 +56,26 @@
 </ul></li>
 </ul><!-- Minor: --></div>
 <div class="section level3">
-<h3 id="minor-changes-2-1-0-9005">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-1-0-9005"></a></h3>
+<h3 id="minor-changes-2-1-0-9006">Minor changes<a class="anchor" aria-label="anchor" href="#minor-changes-2-1-0-9006"></a></h3>
 <ul><li><p>Deprecate the <code>rounding</code> argument (in <code><a href="../reference/FFTrees.html">FFTrees()</a></code> and <code><a href="../reference/fftrees_cuerank.html">fftrees_cuerank()</a></code>) in favor of the consistent <code>digits</code> argument. When <code>rounding</code> is still provided, its value is used as <code>digits</code> (with a deprecation warning).</p></li>
 <li><p>Unify the internal cost sign convention: <code><a href="../reference/add_stats.html">add_stats()</a></code> now reports <code>cost</code>/<code>cost_dec</code> as positive magnitudes (consistent with <code><a href="../reference/classtable.html">classtable()</a></code>), and cue/tree selection (<code><a href="../reference/fftrees_cuerank.html">fftrees_cuerank()</a></code> and <code><a href="../reference/fftrees_grow_fan.html">fftrees_grow_fan()</a></code>) now explicitly minimizes <code>cost</code> (i.e., maximizes cost efficiency); FFTs selected are unchanged.</p></li>
+<li><p>Replace <strong>testthat</strong> expectations in package functions by faster base R checks, so that <strong>testthat</strong> is now only suggested (rather than imported). Some error messages have changed.</p></li>
 </ul><!-- Details: --></div>
 <div class="section level3">
-<h3 id="details-2-1-0-9005">Details<a class="anchor" aria-label="anchor" href="#details-2-1-0-9005"></a></h3>
+<h3 id="details-2-1-0-9006">Details<a class="anchor" aria-label="anchor" href="#details-2-1-0-9006"></a></h3>
 <!-- Bug fixes: -->
 <p>Fix minor bugs:</p>
 <ul><li>Fix a bug in <code><a href="../reference/fact_clean.html">fact_clean()</a></code>, which compared a per-row vector to a scalar (via <code><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal()</a></code>) and thus removed <em>all</em> test cases whenever the test set had more than one row; it now drops only cases with factor values that were not seen in the training data;</li>
-<li>Remove a dead code block in <code><a href="../reference/summary.FFTrees.html">summary.FFTrees()</a></code> that referenced an undefined <code>params_num</code> variable and raised an error when summarizing <code>FFTrees</code> objects with a weighted-accuracy goal (e.g., <code>sens.w != .50</code>, or <code>goal = "wacc"</code>).</li>
+<li>Fix <code><a href="../reference/edit_nodes.html">edit_nodes()</a></code> assigning values to wrong nodes when some <code>nodes</code> are missing from the FFT;</li>
+<li>Fix feedback messages of <code><a href="../reference/select_nodes.html">select_nodes()</a></code> and <code><a href="../reference/add_nodes.html">add_nodes()</a></code>;</li>
+<li>Fix errors for spelled-out <code>numthresh.method</code> values (e.g., <code>"median"</code>) and for <code><a href="../reference/showcues.html">showcues()</a></code> without an <code>FFTrees</code> object;</li>
+<li>A <code>my.goal.fun</code> lacking some of <code>hi, fa, mi, cr</code> now yields a warning (not an error);</li>
+<li>
+<code><a href="../reference/classtable.html">classtable()</a></code> now stops on vectors of unequal length;</li>
+<li>Remove dead code in <code><a href="../reference/summary.FFTrees.html">summary.FFTrees()</a></code> that referenced an undefined <code>params_num</code> variable and raised an error when summarizing a <code>FFTrees</code> object with a weighted-accuracy goal (e.g., <code>sens.w != .50</code>, or <code>goal = "wacc"</code>).</li>
 </ul><!-- Package maintenance: --><p>Maintenance:</p>
-<ul><li>Improve the test suite, boosting code coverage beyond 85%;</li>
+<ul><li>Improve test suite to boost speed and raise code coverage beyond 90%;</li>
+<li>Remove some debugging output when handling <code>NA</code> values in the criterion;</li>
 <li>Update documentation and examples.</li>
 </ul><!-- Previous versions: --><hr></div>
 </div>
@@ -474,7 +482,7 @@ E.g., <code>my.tree = 'If age &gt; 30, predict True. If sex = {m}, predict False
 <code><a href="../reference/predict.FFTrees.html">predict.FFTrees()</a></code> now works better with <code>tibble</code> inputs.</li>
 </ul></li>
 <li>Change the <code>fft</code> label to <code>FFTrees</code> throughout the package to avoid confusion with fast fourier transform. Thus, the main tree building function is now <code><a href="../reference/FFTrees.html">FFTrees()</a></code> and the new tree object class is <code>FFTrees</code>.</li>
-</ul><!-- footer: --><hr><p>[File <code>NEWS.md</code> last updated on 2026-12-05.]</p>
+</ul><!-- footer: --><hr><p>[File <code>NEWS.md</code> last updated on 2026-12-07.]</p>
 <!-- eof. -->
 </div>
 </div>

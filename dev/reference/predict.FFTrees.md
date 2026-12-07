@@ -88,7 +88,7 @@ breast.fft <- FFTrees(
   data = breast.train
 )
 #> ✔ Created an FFTrees object.
-#>   Ranking 9 cues:  ■■■■■■■■                          22% | ETA:  0s
+#>   Ranking 9 cues:  ■■■■■■■■■■■                       33% | ETA:  0s
 #>   Ranking 9 cues:  ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> 
 #> ✔ Ranked 9 cues (optimizing 'bacc').
