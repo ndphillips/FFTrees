@@ -278,6 +278,11 @@ classtable <- function(prediction_v = NULL,
     stop("prediction_v and criterion_v must be logical")
   }
 
+  if (length(prediction_v) != length(criterion_v)) {
+    stop("Different lengths of prediction_v and criterion_v.\nLength of prediction_v is ", length(prediction_v),
+         " and length of criterion_v is ", length(criterion_v), ".")
+  }
+
 
   # Handle NA values: ------
 
@@ -402,12 +407,6 @@ classtable <- function(prediction_v = NULL,
 
     if (((!is.na(var_pred_v)) & (!is.na(var_crit_v))) &&  # Pre-condition &
         ((var_pred_v > 0) & (var_crit_v > 0))) {          # Case 1. Use caret: ----
-
-      if (length(prediction_v) != length(criterion_v)) {
-
-        stop("Different lengths of prediction_v and criterion_v.\nLength of prediction_v is ", length(prediction_v),
-             "and length of criterion_v is ", length(criterion_v))
-      }
 
 
       # Use caret::confusionMatrix:
