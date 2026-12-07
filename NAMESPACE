@@ -29,7 +29,6 @@ export(reorder_nodes)
 export(select_nodes)
 export(showcues)
 export(write_fft_df)
-import(testthat)
 importFrom(caret,confusionMatrix)
 importFrom(cli,
   cli_progress_bar,
@@ -83,7 +82,6 @@ importFrom(stringr,
   str_detect,
   str_extract
 )
-importFrom(testthat,expect_true)
 importFrom(tibble,
   as_tibble,
   tibble
