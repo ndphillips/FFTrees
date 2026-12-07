@@ -81,13 +81,13 @@ test_that("handle_NA_data() reports NA values in the criterion", {
 
   df <- data.frame(n = 1:3, crit = c(TRUE, NA, FALSE))
 
-  # Note: capture.output() hides the printed criterion values.
-  utils::capture.output(
+  out <- utils::capture.output(
     msg <- testthat::capture_messages(
       res <- handle_NA_data(df, criterion_name = "crit", mydata = "train", quiet = list(mis = FALSE))
     )
   )
 
+  testthat::expect_length(out, 0)  # criterion values are not printed
   testthat::expect_match(paste(msg, collapse = " "), "criterion")
   testthat::expect_equal(nrow(res), 3L)  # cases are kept by default
 

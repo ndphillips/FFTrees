@@ -441,7 +441,7 @@ test_that("add_nodes() handles duplicated and too large node positions", {
   testthat::expect_error(
     add_nodes(fft_hd, nodes = c(1, 2), class = "n", cue = "age",
               direction = ">", threshold = "50", exit = 1, quiet = TRUE),
-    "same length"
+    "add_nodes: .* same length"
   )
 
 })
@@ -502,6 +502,33 @@ test_that("flip_exits() ignores missing nodes and the final node", {
 
   testthat::expect_output(res <- flip_exits(fft_hd, nodes = nrow(fft_hd), quiet = FALSE), "Cannot flip")
   testthat::expect_equal(res$exit, fft_hd$exit)
+
+})
+
+
+test_that("edit_nodes() keeps values with their nodes when ignoring missing nodes", {
+
+  # The missing node comes first, so its values must be dropped, too:
+  res <- edit_nodes(fft_hd, nodes = c(99, 2), class = c("n", "c"), cue = c("age", "sex"),
+                    direction = c(">", "!="), threshold = c("AAA", "BBB"), exit = c(0, 1), quiet = TRUE)
+
+  testthat::expect_equal(res$class[2], "c")
+  testthat::expect_equal(res$cue[2], "sex")
+  testthat::expect_equal(res$direction[2], "!=")
+  testthat::expect_equal(res$threshold[2], "BBB")
+  testthat::expect_equal(as.numeric(res$exit[2]), 1)
+  testthat::expect_equal(res[-2, ], fft_hd[-2, ])  # other nodes remain unchanged
+
+  # No valid node leaves the FFT unchanged:
+  testthat::expect_equal(edit_nodes(fft_hd, nodes = 99, threshold = "AAA", quiet = TRUE), fft_hd)
+
+})
+
+
+test_that("select_nodes() names the duplicated nodes", {
+
+  testthat::expect_output(select_nodes(fft_hd, nodes = c(2, 2),     quiet = FALSE), "selected only once: 2")
+  testthat::expect_output(select_nodes(fft_hd, nodes = c(99, 2, 2), quiet = FALSE), "selected only once: 2")
 
 })
 
